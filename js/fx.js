@@ -34,5 +34,15 @@
  window.addEventListener('hashchange',()=>{const pg=document.getElementById('pg');if(pg&&!lite()){pg.classList.remove('pgin');void pg.offsetWidth;pg.classList.add('pgin')}});
  function loginClk(){const l=document.querySelector('.login');let c=document.getElementById('lgclk');if(!l){if(c)c.remove();return}['aib','aip'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});if(!c){c=document.createElement('div');c.id='lgclk';c.className='clk';document.body.appendChild(c);if(window.clock)clock('lgclk')}}
  new MutationObserver(()=>{clearTimeout(loginClk.t);loginClk.t=setTimeout(loginClk,60)}).observe(document.body,{childList:true,subtree:true});loginClk();
+
+ const LOGSK=['peach','soft','clay','pearl','dusk','educare','notebook','chalk'];
+ function loginSw(){const l=document.querySelector('.login');let c=document.getElementById('lgsw');if(!l){if(c)c.remove();return}
+  const cur=document.documentElement.dataset.skin;
+  if(c&&c.dataset.cur===cur&&c.dataset.lang===LANG)return;if(c)c.remove();
+  c=document.createElement('div');c.id='lgsw';c.dataset.cur=cur;c.dataset.lang=LANG;
+  c.innerHTML='<span class="lgsw-t">'+(LANG==='ar'?'التصميم':'Design')+'</span>'+LOGSK.map(k=>{const s=SKINS.find(z=>z[0]===k);if(!s)return'';const nm=LANG==='ar'?s[1]:s[2];return '<button type="button" data-k="'+k+'" class="'+(k===cur?'on':'')+'"><i style="background:linear-gradient(135deg,'+s[3][1]+','+(s[3][2]||s[3][1])+')"></i>'+nm+'</button>'}).join('');
+  c.onclick=e=>{const b=e.target.closest('button');if(!b)return;setSkin(b.dataset.k);loginView()};
+  document.body.appendChild(c)}
+ new MutationObserver(()=>{clearTimeout(loginSw.t);loginSw.t=setTimeout(loginSw,60)}).observe(document.body,{childList:true,subtree:true});loginSw();
  scan();
 })();
