@@ -61,6 +61,7 @@ const dname=d=>t('d'+d);
 const dshort=d=>LANG==='ar'?dname(d):dname(d).slice(0,3);
 /* ---------- data ---------- */
 const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'darsy-auth'}});
+{const _si=sb.auth.signInWithPassword.bind(sb.auth);sb.auth.signInWithPassword=o=>{let e=(o.email||'').trim();if(e&&!e.includes('@'))e=e.toLowerCase()+'@zaincenter.app';return _si({...o,email:e})}}
 const S={};const TABLES=['teachers','rooms','groups','students','enrollments','attendance','payments','exams','exam_scores','expenses','settings'];
 let IX={};
 async function fetchAll(tb){let all=[],from=0;for(;;){const{data,error}=await sb.from(tb).select('*').range(from,from+999);if(error)throw error;all=all.concat(data);if(data.length<1000)break;from+=1000}return all}

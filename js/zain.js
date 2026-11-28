@@ -17,8 +17,8 @@ function loginZain(lu,last){
  <div class="zl-scene" id="zsc"><div class="zl-sc"><div class="zl-base"></div>${lay}<div id="zbub"></div></div></div>
  <div class="zl-card" id="zcard"><div class="zl-glow"></div><form id="lf"><div class="zl-top"><button type="button" class="zl-lang" id="lg">${ar?'English':'العربية'}</button></div>
  <div class="zl-brand">${zLogo()}<b>${ar?'سنتر زين':'Zain Center'}</b><small>${ar?'ZAIN CENTER':'سنتر زين'}</small></div>
- ${lu?`<div class="lg-remember" id="rm">${avatar(lu.email)}<div style="flex:1"><b>${t('welcome_back')}</b><small>${esc(lu.email)}</small></div><button type="button" class="btn sm" id="nu">${t('not_you')}</button></div>`:`<h3>${ar?'مرحباً بك في رحلتك التعليمية':'Welcome to your learning journey'}</h3>`}<div id="le"></div>
- <label class="zl-f" ${lu?'style="display:none"':''}><input type="email" name="email" required autocomplete="username" dir="ltr" placeholder="${t('email')}" value="${lu?esc(lu.email):''}"></label>
+ ${lu?`<div class="lg-remember" id="rm">${avatar(lu.email)}<div style="flex:1"><b>${t('welcome_back')}</b><small>${esc(lu.email.replace('@zaincenter.app',''))}</small></div><button type="button" class="btn sm" id="nu">${t('not_you')}</button></div>`:`<h3>${ar?'مرحباً بك في رحلتك التعليمية':'Welcome to your learning journey'}</h3>`}<div id="le"></div>
+ <label class="zl-f" ${lu?'style="display:none"':''}><input type="text" name="email" required autocomplete="username" dir="ltr" placeholder="${t('email')}" value="${lu?esc(lu.email.replace('@zaincenter.app','')):''}"></label>
  <label class="zl-f"><input type="password" name="pw" required autocomplete="current-password" dir="ltr" placeholder="${t('password')}"></label>
  <label class="zl-chk"><input type="checkbox" name="rem" ${lu||!last?'checked':''}> ${t('remember')}</label><button class="zl-btn" id="lb">${t('signin')}</button></form></div></div></div>`;
  const st=$('#zst'),sc=$('#zsc'),inner=$('.zl-sc'),card=$('#zcard');
