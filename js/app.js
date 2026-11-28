@@ -84,7 +84,7 @@ function loginSoft(lu,last){
   if(f.get('rem'))localStorage.setItem('lastUser',JSON.stringify({email:f.get('email').trim()}));else localStorage.removeItem('lastUser');
   boot()};
 }
-function shell(){setSkin(localStorage.getItem("skin2")||"soft",true);
+function shell(){setSkin(localStorage.getItem("skin2")||"zdark",true);
  applyLang();
  root.innerHTML=`<div class="app"><aside class="side" id="side"><div class="brand"><span class="logo">${ic('book')}</span><div><span id="bn">${esc(centerName())}</span><small>${t('app')} · ${t('tag')}</small></div></div>
  <nav class="nav">${NAV.filter(n=>n[1]&&PRIM.includes(n[0])).map(n=>`<a href="#/${n[0]}" data-r="${n[0]}">${ic(n[1])}<span>${t(n[0])}</span></a>`).join('')}<div class="mnu" id="mnu"><button type="button" class="mbtn" id="mbtn">${ic('menu','sm')}<span>${LANG==='ar'?'المزيد':'More'}</span></button><div class="pop">${NAV.filter(n=>n[1]&&!PRIM.includes(n[0])).map(n=>`<a href="#/${n[0]}" data-r="${n[0]}">${ic(n[1])}<span>${t(n[0])}</span></a>`).join('')}<a href="javascript:void 0" id="lo2">${ic('logout')||''}<span>${t('logout')}</span></a></div></div></nav>
