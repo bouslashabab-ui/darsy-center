@@ -616,3 +616,41 @@ html[data-lite="1"] .hwave .hw{-webkit-text-fill-color:currentColor;background:n
 @media(max-width:900px){.login.ls .ls-art{height:auto;min-height:300px!important}[data-skin=peach] .ls-art{min-height:420px!important}[data-skin=soft] .ls-art{min-height:380px!important}[data-skin=educare] .ls-art{min-height:460px!important}[data-skin=dusk] .ls-art{min-height:340px!important}}
 .login.ls .ls-form input:not([type=checkbox]){background:#fff!important;border:1.5px solid rgba(120,100,200,.28)!important;border-radius:16px!important;padding:13px 16px!important;box-shadow:0 2px 0 rgba(255,255,255,.8) inset!important}
 [data-skin=dusk] .login.ls .ls-form input:not([type=checkbox]),[data-skin=educare] .login.ls .ls-form input:not([type=checkbox]){background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.18)!important;color:#fff}
+@media(max-width:700px){
+.login.ls .ls-card{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(300px,42%) auto;width:100%!important;min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px);align-self:stretch;height:auto!important;display:grid!important;border-radius:32px}
+.login.ls .ls-art{order:-1;height:100%;min-height:300px!important;position:relative!important;inset:auto!important}
+.login.ls .ls-form{align-self:center;position:relative!important;inset:auto!important;transform:none!important;margin:0 auto!important;width:min(560px,100%)!important}
+[data-skin=peach] .pp-f,[data-skin=peach] .pp-txt h3{display:none!important}
+[data-skin=peach] .pph{display:grid;place-items:center;height:100%}
+[data-skin=peach] .pph svg{width:min(100%,520px);height:auto;max-height:100%}
+[data-skin=peach] .pp-txt{position:absolute!important;top:12px;inset-inline:0;display:grid;place-items:center;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important}
+}
+@media(min-width:701px) and (orientation:portrait){
+.login.ls{padding-bottom:20px!important}
+.login.ls .ls-card{height:calc(100vh - 150px)!important;height:calc(100dvh - 150px)!important;min-height:0!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important}
+.login.ls .ls-art{min-height:0!important;overflow:hidden!important;height:100%}
+.login.ls .ls-art>*{height:100%}
+.login.ls .ls-art svg{max-height:100%;width:100%}
+.login.ls .ls-form{zoom:1.45;width:min(480px,100%)!important}
+[data-skin=peach] .pph svg,[data-skin=soft] .ind-art svg{height:100%;width:auto;max-width:100%}
+}
+@media(min-width:701px){
+.login.ls{padding-bottom:20px!important}
+.login.ls .ls-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;height:calc(100vh - 150px)!important;height:calc(100dvh - 150px)!important;min-height:520px!important;align-self:stretch;width:min(1280px,100%)!important}
+.login.ls .ls-art{order:0!important;min-height:0!important;height:100%!important;overflow:hidden!important;position:relative!important;inset:auto!important}
+.login.ls .ls-art>*{height:100%}
+.login.ls .ls-art svg{max-height:100%}
+.login.ls .ls-form{align-self:center!important;position:relative!important;inset:auto!important;transform:none!important;margin:0 auto!important;width:min(460px,100%)!important}
+}
+@media(min-width:701px) and (orientation:portrait){.login.ls .ls-form{zoom:1.25;width:min(440px,100%)!important}}
+@media(min-width:701px) and (min-aspect-ratio:1/1){.login.ls .ls-card{height:max(560px,calc(100dvh - 150px))!important}}
+@media(min-width:701px) and (orientation:portrait){
+.login.ls .ls-art{display:flex!important;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.login.ls .ls-art .pp-f{display:none!important}
+.login.ls .ls-art svg{width:96%!important;max-width:none!important;height:auto!important;max-height:80%!important;flex:0 0 auto}
+.login.ls .ls-form,.login.ls form{zoom:1.3}
+.login.ls .ls-art{display:grid!important;align-content:center;justify-items:center}
+.login.ls .ls-art>*{max-width:100%}
+.login.ls .ls-form{overflow:hidden}
+.login.ls .ls-art svg{position:absolute!important;inset:auto!important;top:50%!important;left:2%!important;transform:translateY(-50%)}
+}
