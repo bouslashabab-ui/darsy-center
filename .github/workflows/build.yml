@@ -16,6 +16,11 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+          RES=android/app/src/main/res
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            cp icons/$d/ic_launcher.png icons/$d/ic_launcher_round.png icons/$d/ic_launcher_foreground.png $RES/mipmap-$d/
+          done
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">#070D1A</color></resources>\n' > $RES/values/ic_launcher_background.xml
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -36,7 +41,7 @@ jobs:
         shell: pwsh
         run: |
           npm install
-          npx electron-packager . ZainCenter --platform=win32 --arch=${{ matrix.arch }} --out=out --electron-version=22.3.27 --overwrite
+          npx electron-packager . ZainCenter --platform=win32 --arch=${{ matrix.arch }} --out=out --electron-version=22.3.27 --icon=icon.ico --overwrite
           Compress-Archive -Path "out/ZainCenter-win32-${{ matrix.arch }}" -DestinationPath "ZainCenter-Windows-${{ matrix.arch }}.zip"
       - uses: actions/upload-artifact@v4
         with: {name: "win-${{ matrix.arch }}", path: "shell/desktop/ZainCenter-Windows-${{ matrix.arch }}.zip"}
