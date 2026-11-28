@@ -8,8 +8,8 @@
  const SFX={tick:()=>tone(900,.06,'sine',.035),pop:()=>{tone(520,.14,'triangle',.07,880)},chime:()=>{tone(660,.25,'sine',.06);setTimeout(()=>tone(990,.3,'sine',.05),90)},swoosh:()=>tone(300,.22,'sawtooth',.025,900),click:()=>tone(440,.07,'square',.03)};
  window.SFX=SFX;
  document.addEventListener('pointerdown',()=>ctx(),{once:true});
- document.addEventListener('pointerover',e=>{if(!ac)return;const t=e.target.closest&&e.target.closest('.fx3,#lgsw button,.btn,.lgbig');if(t&&t!==document._lt){document._lt=t;SFX.tick()}else if(!t)document._lt=null});
- document.addEventListener('click',e=>{if(!ac)return;if(e.target.closest('.fx3'))SFX.pop();else if(e.target.closest('#lgsw button'))SFX.chime();else if(e.target.closest('.btn'))SFX.click();else if(e.target.closest('.lgbig'))SFX.chime()},true);
+ document.addEventListener('pointerover',e=>{if(!ac||!document.querySelector('.login'))return;const t=e.target.closest&&e.target.closest('.fx3,#lgsw button,.btn,.lgbig');if(t&&t!==document._lt){document._lt=t;SFX.tick()}else if(!t)document._lt=null});
+ document.addEventListener('click',e=>{if(!ac||!document.querySelector('.login'))return;if(e.target.closest('.fx3'))SFX.pop();else if(e.target.closest('#lgsw button'))SFX.chime();else if(e.target.closest('.btn'))SFX.click();else if(e.target.closest('.lgbig'))SFX.chime()},true);
  /* ---- phrases ---- */
  const PH_AR=['كل يوم جديد فرصة تعلّم أكبر','سنترك ينجح بالتنظيم والمتابعة','طلابك يستاهلوا أحسن نسخة منك','الحضور المنتظم أول طريق التفوق','خطوة النهارده تفرق في نتيجة بكرة','المتابعة الذكية توفر وقتك وفلوسك','نظّم يومك وسيب الباقي على دارسي','التعليم الحلو بيبدأ من إدارة شاطرة'];
  const PH_EN=['Every new day is a chance to teach more','A well-run center is a successful center','Your students deserve your best','Steady attendance is the first step to success','Today\'s small step shapes tomorrow\'s results','Smart tracking saves time and money','Plan your day, leave the rest to Darsy','Great teaching starts with great management'];

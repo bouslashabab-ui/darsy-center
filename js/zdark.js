@@ -13,7 +13,7 @@
   document.querySelectorAll('select#ss,select#fs').forEach(sel=>{
    if(sel.dataset.pl)return;sel.dataset.pl=1;
    const wrap=document.createElement('div');wrap.className='pills';
-   const draw=()=>{wrap.innerHTML='';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.value?o.textContent:(o.textContent.split(':').pop().trim());if(sel.value===o.value)b.className='on';b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));[...wrap.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');if(window.sfx)try{sfx('tick')}catch(e){}};wrap.appendChild(b)})};
+   const draw=()=>{wrap.innerHTML='';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.value?o.textContent:(o.textContent.split(':').pop().trim());if(sel.value===o.value)b.className='on';b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));[...wrap.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');};wrap.appendChild(b)})};
    draw();sel.style.display='none';sel.after(wrap);
   });
  }
