@@ -790,3 +790,21 @@ body:has(.login.zl) .lgbig{white-space:nowrap}body:has(.login.zl) .lb-txt b{font
 @media(max-width:700px){.g4{grid-template-columns:1fr 1fr!important;gap:12px!important}.g4 .kpi{padding:14px!important;min-height:0!important}.g4 .kpi .v{font-size:26px!important}.g4 .kpi .l{font-size:12px}.g4 .kpi .d{font-size:11px;margin-bottom:30px}[data-skin=zdark] .g4 .kpi .ico{width:42px;height:42px}.kpi .spk{height:34px}}
 @media(max-width:820px){[data-skin=zdark] .top{position:sticky;top:6px;z-index:80;margin:8px 12px 0!important;padding:8px 12px;gap:8px;background:rgba(10,18,32,.94)!important;backdrop-filter:blur(18px)}.top .btn.ic{width:38px;height:38px;flex:0 0 auto}.top h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .search{flex:0 0 auto;width:38px;height:38px;padding:0;justify-content:center}.top .search span,.top .search kbd{display:none}.hero .fx3,.hero .sphere,.main .fx3{display:none!important}}
 @media(max-width:820px){[data-skin=zdark] header.top.top{background:#0b1424!important;background-image:none!important;backdrop-filter:none!important;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}}
+/* student profile banner */
+.pbn{padding:0!important;overflow:hidden;position:relative}
+.pbn-cov{height:130px;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--acc),#7c3aed 55%,#06b6d4)}
+[data-skin=zdark] .pbn-cov{background:linear-gradient(180deg,rgba(8,14,28,.1),rgba(8,14,28,.85)),url(../img/zain-scene.jpg) center 30%/cover}
+.pbn-cov i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,rgba(255,255,255,.2) 60%);opacity:.55;animation:pbf 7s ease-in-out infinite alternate}
+.pbn-cov i:nth-child(1){width:70px;height:70px;inset-inline-end:12%;top:-14px}.pbn-cov i:nth-child(2){width:36px;height:36px;inset-inline-end:34%;bottom:18px;animation-delay:-2s}.pbn-cov i:nth-child(3){width:22px;height:22px;inset-inline-start:30%;top:24px;animation-delay:-4s}
+@keyframes pbf{to{transform:translateY(14px) scale(1.08)}}
+.pbn-body{display:flex;align-items:flex-end;gap:18px;padding:0 22px;margin-top:-46px;position:relative}
+.pbn-av{border-radius:50%;padding:5px;background:var(--card-solid,#0f1a2e);box-shadow:0 14px 30px -8px rgba(0,0,0,.55),0 0 0 2px var(--acc);flex:0 0 auto;animation:pbp 4s ease-in-out infinite}
+@keyframes pbp{50%{box-shadow:0 14px 30px -8px rgba(0,0,0,.55),0 0 0 6px color-mix(in srgb,var(--acc) 35%,transparent)}}
+.pbn-bars{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:6px}
+.pbn-b small{color:var(--mut)}.pbn-t{height:9px;border-radius:9px;background:rgba(127,127,160,.2);margin-top:6px;overflow:hidden}
+.pbn-t u{display:block;height:100%;width:var(--w);border-radius:9px;background:linear-gradient(90deg,var(--acc),#22d3ee);animation:pbg 1.2s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 12px var(--acc)}
+@keyframes pbg{from{width:0}}
+.pbn>.row{padding:16px 22px 20px}.pbn>p{padding:0 22px 20px;margin:0!important}
+@media(max-width:700px){.pbn-cov{height:96px}.pbn-body{flex-direction:column;align-items:flex-start;margin-top:-40px;gap:10px}.pbn-bars{width:100%;grid-template-columns:1fr 1fr}.pbn>.row{flex-direction:column}}
+@media(max-width:820px){.g21,.g2,.g3,.g12{grid-template-columns:1fr!important}.g2.kpis,.grid.g2:has(>.kpi){grid-template-columns:1fr 1fr!important}.grid>*,.page>*,.main,.page{min-width:0;max-width:100%}.card:has(>table),.card:has(>.tbl),.card:has(table){overflow-x:auto}.card:has(table) .tbl{min-width:520px}.pbn{overflow:hidden!important}.pbn .tbl{min-width:0}}
+@media(max-width:820px){.card .tbl td,.card .tbl th{white-space:nowrap}.card .tbl .chip{white-space:nowrap}}
