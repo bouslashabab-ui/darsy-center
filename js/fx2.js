@@ -2,8 +2,8 @@
 (function(){
  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.lite==='1';
  /* ---- sound ---- */
- let ac=null,muted=localStorage.getItem('sfx')==='0';
- function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+ let ac=null,muted=true;
+ function ctx(){return null;if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
  function tone(f,d,type,vol,sl){if(muted)return;const a=ac;if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(sl,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.06,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
  const SFX={tick:()=>tone(900,.06,'sine',.035),pop:()=>{tone(520,.14,'triangle',.07,880)},chime:()=>{tone(660,.25,'sine',.06);setTimeout(()=>tone(990,.3,'sine',.05),90)},swoosh:()=>tone(300,.22,'sawtooth',.025,900),click:()=>tone(440,.07,'square',.03)};
  window.SFX=SFX;
@@ -57,5 +57,5 @@
  new MutationObserver(()=>{clearTimeout(all.t);all.t=setTimeout(all,70)}).observe(document.body,{childList:true,subtree:true});all();
  /* ---- mute toggle in switcher ---- */
  const ICO=m=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/>'+(m?'<path d="m16 9 5 6m0-6-5 6"/>':'<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>')+'</svg>';
-new MutationObserver(()=>{const on=!!document.querySelector('.login');let b=document.getElementById('lgmute');if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('button');b.id='lgmute';b.type='button';b.title='Sound';b.innerHTML=ICO(muted);b.onclick=e=>{e.stopPropagation();ctx();muted=!muted;localStorage.setItem('sfx',muted?'0':'1');b.innerHTML=ICO(muted);if(!muted)SFX.chime()};document.body.appendChild(b)}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(()=>{const on=false;let b=document.getElementById('lgmute');if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('button');b.id='lgmute';b.type='button';b.title='Sound';b.innerHTML=ICO(muted);b.onclick=e=>{e.stopPropagation();ctx();muted=!muted;localStorage.setItem('sfx',muted?'0':'1');b.innerHTML=ICO(muted);if(!muted)SFX.chime()};document.body.appendChild(b)}).observe(document.body,{childList:true,subtree:true});
 })();
