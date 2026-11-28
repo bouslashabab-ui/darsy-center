@@ -147,3 +147,8 @@ h1,h2,h3,.kpi .v,.brand{font-family:var(--fh)}
 [data-lite] body:before{display:none}[data-lite] .card,[data-lite] .side,[data-lite] .top{background:var(--solid)!important}
 
 .login:not([data-lv=center]) .gc.mid{display:none}
+.hero{display:flex;align-items:center;gap:14px}
+.hero .grow{order:1;min-width:0;flex:1 1 auto}
+.hero .art{position:relative!important;inset:auto!important;order:2;flex:0 0 250px;width:250px!important;height:140px;top:auto!important;bottom:auto!important}
+.hero .btn{order:3;flex:none}
+@media(max-width:1280px){.hero .art{display:none}}

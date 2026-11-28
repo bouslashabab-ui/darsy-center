@@ -1,4 +1,4 @@
-function setAccent(c){localStorage.setItem('acc',c);const r=document.documentElement.style;r.setProperty('--acc',c);r.setProperty('--acc2',`color-mix(in srgb,${c} 70%,#a855f7)`);r.setProperty('--accsoft',`color-mix(in srgb,${c} 12%,var(--card))`)}
+function setAccent(c){localStorage.setItem('acc',c);const r=document.documentElement.style;r.setProperty('--acc',c);const cm=window.CSS&&CSS.supports&&CSS.supports('color','color-mix(in srgb,red,blue)');r.setProperty('--acc2',cm?`color-mix(in srgb,${c} 70%,#a855f7)`:c);r.setProperty('--accsoft',!cm?c+'22':`color-mix(in srgb,${c} 12%,var(--card))`)}
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.title=t('app')+' | '+t('tag')}
 setSkin(localStorage.getItem('skin')||'aurora');
 if(localStorage.getItem('lite')==='1'||(localStorage.getItem('lite')===null&&/Windows NT (5|6\.0|6\.1)/.test(navigator.userAgent)))setLite(true);
