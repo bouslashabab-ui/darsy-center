@@ -47,8 +47,17 @@ function loginNew(lu,last){
   boot()};
 }
 
+const ARTB=`<svg viewBox="0 0 360 300" class="bk3d"><defs><linearGradient id="bo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb066"/><stop offset="1" stop-color="#e8590c"/></linearGradient><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b6fd8"/><stop offset="1" stop-color="#16327a"/></linearGradient><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5fd49a"/><stop offset="1" stop-color="#1f7a4a"/></linearGradient><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe8e3"/></linearGradient><radialGradient id="bs"><stop stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="180" cy="268" rx="150" ry="18" fill="url(#bs)"/>
+<g class="bk-f"><rect x="52" y="214" width="250" height="42" rx="8" fill="url(#bg2)"/><rect x="60" y="222" width="230" height="26" rx="5" fill="url(#bw)"/><rect x="40" y="172" width="260" height="42" rx="8" fill="url(#bo)"/><rect x="50" y="180" width="238" height="26" rx="5" fill="url(#bw)"/><rect x="62" y="132" width="236" height="40" rx="8" fill="url(#bb)"/><rect x="70" y="140" width="216" height="24" rx="5" fill="url(#bw)"/>
+<path d="M60 128 C100 96 150 96 178 122 C206 96 256 96 296 128 L296 134 L60 134Z" fill="url(#bw)" stroke="#cfd8d3"/><path d="M178 122 L178 134" stroke="#b9c4be"/><path d="M80 118 C110 96 146 98 170 116M190 116 C214 98 250 96 280 118" stroke="#cdd6d1" fill="none"/>
+<rect x="262" y="60" width="26" height="76" rx="5" fill="#f08a24" transform="rotate(10 275 98)"/><rect x="236" y="50" width="24" height="84" rx="5" fill="#1b3f9c"/><rect x="214" y="70" width="20" height="64" rx="5" fill="#5fd49a"/></g>
+<g class="bk-c"><ellipse cx="62" cy="236" rx="30" ry="9" fill="#fff"/><path d="M34 214 h56 q-2 28 -28 28 q-26 0 -28 -28z" fill="url(#bw)"/><ellipse cx="62" cy="214" rx="28" ry="7" fill="#c9833c"/></g>
+<g fill="none" stroke="#111" stroke-width="4"><circle cx="232" cy="244" r="15" fill="rgba(255,255,255,.25)"/><circle cx="270" cy="244" r="15" fill="rgba(255,255,255,.25)"/><path d="M247 242 q4 -5 8 0"/></g></svg>`;
+function lsArtE(ar){return `<div class="edu"><h4>${ar?'أهلاً بك':'Welcome'}</h4><b>${ar?'في دارسي':'to Darsy'}</b><p>${ar?'نظام متكامل لإدارة السنتر: حضور، مصروفات، جداول واختبارات، وكل شيء تحت سيطرتك.':'A complete center system: attendance, fees, timetables and exams, all under your control.'}</p>${ARTB}<div class="edu-d"><i class="on"></i><i></i><i></i><i></i></div></div>`}
 function lsArt(ar){
  const sk=document.documentElement.dataset.skin;
+ if(sk==='educare')return lsArtE(ar);
  const f=[['checkc',ar?'تسجيل الحضور بضغطة':'One-tap attendance',ar?'من الموبايل أو اللابتوب':'Phone or laptop'],['wallet',ar?'متابعة المصاريف والمتأخرات':'Fees and overdue tracking',ar?'تذكير بالمستحقات':'Dues at a glance'],['cal',ar?'جدول أسبوعي ذكي':'Smart weekly timetable',ar?'بدون تعارض':'No clashes']];
  if(sk==='clay')return ART4;
  if(sk==='pearl')return `<div class="pl"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="pl-art">${ART3}</div></div>`;
