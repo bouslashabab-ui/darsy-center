@@ -689,4 +689,4 @@ html[data-lite="1"] .hwave .hw{-webkit-text-fill-color:currentColor;background:n
 .lb-card{grid-template-columns:.9fr 1.1fr;width:min(1040px,100%)}
 body:has(.login.lb) .fxl{opacity:.3}
 @media(max-width:760px){.lb-card{grid-template-columns:1fr}.login.lb{align-items:flex-start}}
-@media(min-width:761px) and (orientation:portrait){.lb-card{min-height:calc(100dvh - 160px);width:min(1040px,100%)}.lb-form form{max-width:420px;zoom:1.25}}
+@media(min-width:761px) and (orientation:portrait){.login.lb{align-items:stretch!important;padding-top:130px!important}.lb-card{grid-template-columns:1fr;grid-template-rows:46% 1fr;min-height:calc(100dvh - 160px);width:min(900px,100%)}.lb-art{order:-1;min-height:0}.lb-form form{max-width:560px;zoom:1.5}}

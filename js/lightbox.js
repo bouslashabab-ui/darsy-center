@@ -12,7 +12,7 @@ function lbArt(){
  <linearGradient id="lbBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3e3"/><stop offset=".7" stop-color="#e3eeee"/><stop offset="1" stop-color="#f6f4ee"/></linearGradient>
  <radialGradient id="lbSh"><stop offset="0" stop-color="#6d8a8a" stop-opacity=".35"/><stop offset="1" stop-color="#6d8a8a" stop-opacity="0"/></radialGradient>
  <filter id="lbBlur"><feGaussianBlur stdDeviation="2"/></filter></defs>
- <rect width="400" height="560" fill="url(#lbBg)"/>
+ <rect x="-1500" y="-1500" width="3400" height="3560" fill="url(#lbBg)"/>
  <ellipse cx="200" cy="520" rx="190" ry="40" fill="url(#lbSh)"/>
  <g class="lb-p" style="--d:6"><g class="lb-f" style="--t:7s;--o:-1s">
   <rect x="50" y="408" width="190" height="64" rx="32" fill="url(#lbTeal)" transform="rotate(48 145 440)"/>
@@ -47,6 +47,7 @@ function loginLB(lu,last){
  <div class="lb-art">${lbArt()}</div></div></div>`;
  const art=$('.lb-art');const mv=e=>{const r=art.getBoundingClientRect();const x=((e.clientX-r.left)/r.width-.5)*2,y=((e.clientY-r.top)/r.height-.5)*2;art.style.setProperty('--px',Math.max(-1.4,Math.min(1.4,x)));art.style.setProperty('--py',Math.max(-1.4,Math.min(1.4,y)))};
  document.addEventListener('mousemove',mv);new MutationObserver((m,o)=>{if(!document.body.contains(art)){document.removeEventListener('mousemove',mv);o.disconnect()}}).observe(root,{childList:true});
+ const fit=()=>{const sv=$('.lb-svg');if(sv)sv.setAttribute('preserveAspectRatio',matchMedia('(min-width:761px) and (orientation:portrait)').matches?'xMidYMid slice':'xMidYMid slice')};fit();addEventListener('resize',fit);
  $('#lg').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);loginView()};
  if(lu){$('#nu').onclick=()=>{localStorage.removeItem('lastUser');loginView()};setTimeout(()=>$('input[name=pw]').focus(),100)}
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#lb').disabled=true;$('#lb').textContent=t('signing');
