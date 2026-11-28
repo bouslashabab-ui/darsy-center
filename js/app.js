@@ -1,6 +1,6 @@
 function setAccent(c){localStorage.setItem('acc',c);const r=document.documentElement.style;r.setProperty('--acc',c);const cm=window.CSS&&CSS.supports&&CSS.supports('color','color-mix(in srgb,red,blue)');r.setProperty('--acc2',cm?`color-mix(in srgb,${c} 70%,#a855f7)`:c);r.setProperty('--accsoft',!cm?c+'22':`color-mix(in srgb,${c} 12%,var(--card))`)}
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.title=t('app')+' | '+t('tag')}
-setSkin(localStorage.getItem('skin')||'notebook');
+setSkin(localStorage.getItem('skin')||'soft');
 if(localStorage.getItem('lite')==='1'||(localStorage.getItem('lite')===null&&/Windows NT (5|6\.0|6\.1)/.test(navigator.userAgent)))setLite(true);
 applyLang();
 const root=document.getElementById('root');
@@ -15,6 +15,7 @@ const LV={midnight:'center',neon:'center',ocean:'center',sunset:'center'};
 function loginView(){
  applyLang();const last=localStorage.getItem('lastUser');let lu=null;try{lu=JSON.parse(last)}catch(e){}
  const lv=LV[document.documentElement.dataset.skin]||'split';
+ if(SOFTSK.includes(document.documentElement.dataset.skin)){loginSoft(lu,last);return}
  if(NEWSK.includes(document.documentElement.dataset.skin)){loginNew(lu,last);return}
  root.innerHTML=`<div class="login" data-lv="${lv}"><div class="login-art">${LART}<div class="brand"><span class="logo">${ic('book')}</span>${t('app')}</div><div><h1>${t('art_h')}</h1><p class="sub">${t('art_s')}</p></div><div class="feat"><div>${ic('checkc')}${t('f1')}</div><div>${ic('wallet')}${t('f2')}</div><div>${ic('cal')}${t('f3')}</div><div>${ic('chart')}${t('f4')}</div></div></div>
  <div class="login-form"><form id="lf"><div class="row sp" style="margin-bottom:20px"><span class="brand" style="font-size:20px;gap:10px"><span class="logo" style="width:38px;height:38px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff">${ic('book')}</span>${t('app')}</span><button type="button" class="btn sm" id="lg">${ic('globe','sm')} ${LANG==='ar'?'English':'العربية'}</button></div>
@@ -36,6 +37,22 @@ function loginNew(lu,last){
  <div class="field" ${lu?'style="display:none"':''}><label>${t('email')}</label><input class="inp" type="email" name="email" required autocomplete="username" dir="ltr" value="${lu?esc(lu.email):''}"></div><div class="field"><label>${t('password')}</label><input class="inp" type="password" name="pw" required autocomplete="current-password" dir="ltr"></div>
  <label class="chk"><input type="checkbox" name="rem" ${lu||!last?'checked':''}> ${t('remember')}</label><button class="btn pri wide" id="lb">${t('signin')}</button><div class="ln-foot">${t('app')} · ${t('tag')}</div></form></div>
  <div class="ln-art"><span class="ln-pill"><i></i>${LANG==='ar'?'نظام إدارة السناتر':'Tutoring center OS'}</span><h1>${LANG==='ar'?'من الحصة... <mark>لنتيجة</mark> <mark class="m2">مبهرة.</mark>':'From the lesson... to <mark>real</mark> <mark class="m2">results.</mark>'}</h1><p>${LANG==='ar'?'طلاب، مجموعات، حضور، مصاريف، امتحانات وتقارير. كل سنترك في مكان واحد، بالعربي والإنجليزي.':'Students, groups, attendance, fees, exams and reports in one place.'}</p><div class="ln-steps"><div><b>01</b>${LANG==='ar'?'حضور':'Attend'}</div><span>←</span><div><b>02</b>${LANG==='ar'?'حصة':'Teach'}</div><span>←</span><div><b>03</b>${LANG==='ar'?'تحصيل':'Collect'}</div></div><div class="ln-illu">${ART2}</div></div></div>`;
+ $('#lg').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);loginView()};
+ if(lu){$('#nu').onclick=()=>{localStorage.removeItem('lastUser');loginView()};setTimeout(()=>$('input[name=pw]').focus(),100)}
+ $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#lb').disabled=true;$('#lb').textContent=t('signing');
+  const{error}=await sb.auth.signInWithPassword({email:f.get('email').trim(),password:f.get('pw')});
+  if(error){$('#le').innerHTML=`<div class="err">${t('badlogin')}</div>`;$('#lb').disabled=false;$('#lb').textContent=t('signin');return}
+  if(f.get('rem'))localStorage.setItem('lastUser',JSON.stringify({email:f.get('email').trim()}));else localStorage.removeItem('lastUser');
+  boot()};
+}
+
+function loginSoft(lu,last){
+ const ar=LANG==='ar';
+ root.innerHTML=`<div class="login ls"><div class="ls-bg"></div><div class="ls-card"><div class="ls-form"><form id="lf"><div class="row sp" style="margin-bottom:26px"><span class="brand"><span class="logo">${ic('book')}</span>${t('app')}</span><button type="button" class="btn sm" id="lg">${ic('globe','sm')} ${ar?'English':'العربية'}</button></div>
+ ${lu?`<div class="lg-remember" id="rm">${avatar(lu.email)}<div style="flex:1"><b>${t('welcome_back')}</b><small>${esc(lu.email)}</small></div><button type="button" class="btn sm" id="nu">${t('not_you')}</button></div>`:`<h2>${t('login_t')}</h2><p class="mut">${t('login_s')}</p>`}<div id="le"></div>
+ <div class="field" ${lu?'style="display:none"':''}><label>${t('email')}</label><input class="inp" type="email" name="email" required autocomplete="username" dir="ltr" value="${lu?esc(lu.email):''}"></div><div class="field"><label>${t('password')}</label><input class="inp" type="password" name="pw" required autocomplete="current-password" dir="ltr"></div>
+ <label class="chk"><input type="checkbox" name="rem" ${lu||!last?'checked':''}> ${t('remember')}</label><button class="btn pri wide" id="lb">${t('signin')}</button><div class="ls-foot">${t('tag')}</div></form></div>
+ <div class="ls-art">${ART3}<div class="ls-chip glass"><b>86</b><small>${ar?'طالب نشط':'active students'}</small></div></div></div></div>`;
  $('#lg').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);loginView()};
  if(lu){$('#nu').onclick=()=>{localStorage.removeItem('lastUser');loginView()};setTimeout(()=>$('input[name=pw]').focus(),100)}
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#lb').disabled=true;$('#lb').textContent=t('signing');
