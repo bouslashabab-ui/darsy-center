@@ -535,3 +535,5 @@ html[data-lite="1"] .fxl{display:none}
 @media(max-width:700px){[data-skin=soft] .ls-art{min-height:600px!important}[data-skin=pearl] .ls-art{min-height:300px!important}[data-skin=educare] .edu .bk3d{margin-top:130px!important}[data-skin=educare] .ls-art{min-height:470px!important}}
 @media(max-width:700px){[data-skin=educare] .edu .bk3d{margin-top:150px!important}}
 @media(max-width:900px){[data-skin=pearl] .fxl{bottom:auto;height:240px}}
+@media(max-width:700px){[data-skin=dusk] #lgclk{inset-inline-start:auto;inset-inline-end:24px}[data-skin=educare] .edu .bk3d{margin-top:185px!important}[data-skin=educare] .ls-art{min-height:500px!important}[data-skin=educare] .edu p{font-size:13px}}
+@media(max-width:700px){[data-skin=dusk] .fx3:nth-child(1){inset-inline-start:40%!important;top:70%!important}}
