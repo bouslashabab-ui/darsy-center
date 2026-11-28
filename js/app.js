@@ -126,9 +126,9 @@ async function boot(){
 }
 boot();
 
-function clock(){
- const el=$('#clk');if(!el)return;
- const tick=()=>{const e=$('#clk');if(!e){clearInterval(iv);return}const d=new Date(),s=d.getSeconds(),m=d.getMinutes(),h=d.getHours()%12;
+function clock(id='clk'){
+ const el=$('#'+id);if(!el)return;
+ const tick=()=>{const e=$('#'+id);if(!e){clearInterval(iv);return}const d=new Date(),s=d.getSeconds(),m=d.getMinutes(),h=d.getHours()%12;
   if(!e.dataset.b){e.dataset.b=1;e.innerHTML=`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2"/>${[0,3,6,9].map(i=>`<line x1="20" y1="4.5" x2="20" y2="7" stroke="var(--acc)" stroke-width="2" transform="rotate(${i*30} 20 20)"/>`).join('')}<line class="hh" x1="20" y1="20" x2="20" y2="11" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><line class="mm" x1="20" y1="20" x2="20" y2="7.5" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><line class="ss" x1="20" y1="23" x2="20" y2="6.5" stroke="var(--acc2)" stroke-width="1.2" stroke-linecap="round"/><circle cx="20" cy="20" r="2" fill="var(--acc)"/></svg><div><div class="tm"></div><small></small></div>`}
   $('.hh',e).style.transform=`rotate(${h*30+m/2}deg)`;$('.mm',e).style.transform=`rotate(${m*6+s/10}deg)`;$('.ss',e).style.transform=`rotate(${s*6}deg)`;
   $('.tm',e).textContent=d.toLocaleTimeString(LANG==='ar'?'ar-EG-u-nu-latn':'en-GB',{hour:'2-digit',minute:'2-digit',hour12:true});

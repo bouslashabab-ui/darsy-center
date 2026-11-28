@@ -32,5 +32,7 @@
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.btn,.tab,.nav a,.mbtn');if(!b||lite())return;const r=b.getBoundingClientRect(),s=document.createElement('i');s.className='rip';const d=Math.max(r.width,r.height)*2;s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(s);setTimeout(()=>s.remove(),600)});
  new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,120)}).observe(document.body,{childList:true,subtree:true});
  window.addEventListener('hashchange',()=>{const pg=document.getElementById('pg');if(pg&&!lite()){pg.classList.remove('pgin');void pg.offsetWidth;pg.classList.add('pgin')}});
+ function loginClk(){const l=document.querySelector('.login');let c=document.getElementById('lgclk');if(!l){if(c)c.remove();return}if(!c){c=document.createElement('div');c.id='lgclk';c.className='clk';document.body.appendChild(c);if(window.clock)clock('lgclk')}}
+ new MutationObserver(loginClk).observe(document.body,{childList:true});loginClk();
  scan();
 })();
