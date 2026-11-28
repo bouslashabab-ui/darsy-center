@@ -1,0 +1,154 @@
+const IC={
+home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.5 3.5 5.7"/>',
+teacher:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>',
+layers:'<path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5" opacity=".5"/>',
+cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+checkc:'<circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/>',
+wallet:'<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19v3"/><path d="M3 7.5V18a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 7.5z"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+receipt:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+chart:'<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',
+cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/>',
+pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+msg:'<path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/>',
+sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+download:'<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+printer:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.01"/>',
+globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/>',
+book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V4.5"/>',
+star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3"/>',
+db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Math.round(Number(n)||0).toLocaleString('en-US');
+const money=n=>num(n)+' '+t('egp');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ymd(new Date());
+const mkey=d=>{const x=typeof d==='string'?new Date(d+'T12:00:00'):d;return `${x.getFullYear()}-${pad(x.getMonth()+1)}-01`};
+const MONTHS_AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const MONTHS_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mname=(k,full)=>{const m=+k.slice(5,7)-1;return (LANG==='ar'?MONTHS_AR:MONTHS_EN)[m]+(full?' '+k.slice(0,4):'')};
+const addM=(k,n)=>{const d=new Date(k+'T12:00:00');d.setMonth(d.getMonth()+n);return mkey(d)};
+const fdate=s=>{if(!s)return '';const d=new Date(String(s).length<=10?s+'T12:00:00':s);return d.toLocaleDateString(LANG==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const hm=s=>s?String(s).slice(0,5):'';
+const hm12=s=>{if(!s)return '';let[h,m]=s.split(':').map(Number);const ap=h>=12?(LANG==='ar'?'م':'PM'):(LANG==='ar'?'ص':'AM');h=h%12||12;return `${h}:${pad(m)} ${ap}`};
+const COLORS=['#6366f1','#8b5cf6','#0ea5e9','#10b981','#f59e0b','#ec4899','#ef4444','#14b8a6','#3b82f6','#a855f7'];
+const initials=n=>{const p=String(n).replace(/^(أ\.|د\.)\s*/,'').trim().split(/\s+/);return (p[0]?.[0]||'')+(p[1]?.[0]||'')};
+const avc=n=>COLORS[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const avatar=(n,z)=>`<span class="av" style="${z?`width:${z}px;height:${z}px;font-size:${z*.36}px;border-radius:${z*.3}px;`:''}background:linear-gradient(135deg,${avc(n)},${avc(n+'x')})">${esc(initials(n))}</span>`;
+const waLink=(ph,msg)=>{let p=String(ph||'').replace(/\D/g,'');if(p.startsWith('0'))p='20'+p.slice(1);return `https://wa.me/${p}?text=${encodeURIComponent(msg||'')}`};
+const dayOrder=[6,0,1,2,3,4,5];
+const dname=d=>t('d'+d);
+const dshort=d=>LANG==='ar'?dname(d):dname(d).slice(0,3);
+/* ---------- data ---------- */
+const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'darsy-auth'}});
+const S={};const TABLES=['teachers','rooms','groups','students','enrollments','attendance','payments','exams','exam_scores','expenses','settings'];
+let IX={};
+async function fetchAll(tb){let all=[],from=0;for(;;){const{data,error}=await sb.from(tb).select('*').range(from,from+999);if(error)throw error;all=all.concat(data);if(data.length<1000)break;from+=1000}return all}
+async function loadAll(){const r=await Promise.all(TABLES.map(fetchAll));TABLES.forEach((tb,i)=>S[tb]=r[i]);reindex()}
+function reindex(){
+ const m=a=>Object.fromEntries(a.map(x=>[x.id,x]));
+ IX={student:m(S.students),teacher:m(S.teachers),room:m(S.rooms),group:m(S.groups),exam:m(S.exams)};
+ IX.set=Object.fromEntries(S.settings.map(s=>[s.key,s.value]));
+ IX.enrByGroup={};IX.enrByStudent={};
+ S.enrollments.forEach(e=>{(IX.enrByGroup[e.group_id]??=[]).push(e);(IX.enrByStudent[e.student_id]??=[]).push(e)});
+}
+async function dbSave(tb,obj,pk='id'){
+ const o={...obj};let res;
+ if(o[pk]!=null&&S[tb].some(x=>x[pk]===o[pk])){const id=o[pk];delete o[pk];res=await sb.from(tb).update(o).eq(pk,id).select().single()}
+ else{delete o[pk];res=await sb.from(tb).insert(o).select().single()}
+ if(res.error)throw res.error;
+ const i=S[tb].findIndex(x=>x[pk]===res.data[pk]);if(i>=0)S[tb][i]=res.data;else S[tb].push(res.data);reindex();return res.data;
+}
+async function dbDel(tb,id){const{error}=await sb.from(tb).delete().eq('id',id);if(error)throw error;S[tb]=S[tb].filter(x=>x.id!==id);if(tb==='students'||tb==='groups'||tb==='exams'){await loadAll()}else reindex()}
+async function dbSetting(key,value){const{error}=await sb.from('settings').upsert({key,value});if(error)throw error;const i=S.settings.findIndex(s=>s.key===key);if(i>=0)S.settings[i].value=value;else S.settings.push({key,value});reindex()}
+/* ---------- business logic ---------- */
+const centerName=()=>IX.set.center?.name||t('app');
+function enrFee(e){return e.fee_override!=null?Number(e.fee_override):Number(IX.group[e.group_id]?.fee||0)}
+function duesFor(mk){
+ const end=addM(mk,1);const pays={};
+ S.payments.forEach(p=>{if(p.month===mk){const k=p.student_id+'_'+p.group_id;pays[k]=(pays[k]||0)+Number(p.amount)}});
+ const rows=[];
+ S.enrollments.forEach(e=>{
+  const st=IX.student[e.student_id],g=IX.group[e.group_id];if(!st||!g||!e.active||st.status!=='active'||!g.active)return;
+  if(e.started_on>=end)return;
+  const fee=enrFee(e),paid=pays[e.student_id+'_'+e.group_id]||0;
+  rows.push({e,st,g,fee,paid,rem:Math.max(0,fee-paid),status:paid>=fee?'paid':paid>0?'partial':'unpaid'});
+ });
+ return rows;
+}
+const monthIncome=mk=>S.payments.filter(p=>p.month===mk).reduce((a,p)=>a+Number(p.amount),0);
+const monthCash=mk=>S.payments.filter(p=>mkey(p.paid_at.slice(0,10))===mk).reduce((a,p)=>a+Number(p.amount),0);
+const monthExp=mk=>S.expenses.filter(x=>mkey(x.date)===mk).reduce((a,x)=>a+Number(x.amount),0);
+function teacherEarn(tid,mk){
+ const T=IX.teacher[tid];if(!T)return 0;
+ if(T.pay_type==='fixed')return Number(T.pay_value);
+ const gids=new Set(S.groups.filter(g=>g.teacher_id===tid).map(g=>g.id));
+ const inc=S.payments.filter(p=>p.month===mk&&gids.has(p.group_id)).reduce((a,p)=>a+Number(p.amount),0);
+ return inc*Number(T.pay_value)/100;
+}
+function attStats(filter){let n=0,ok=0;S.attendance.forEach(a=>{if(filter(a)){n++;if(a.status==='present'||a.status==='late')ok++}});return{n,ok,rate:n?ok/n:null}}
+const pct=r=>r==null?'—':Math.round(r*100)+'%';
+function stuDue(sid,mk){return duesFor(mk).filter(r=>r.st.id===sid).reduce((a,r)=>a+r.rem,0)}
+/* ---------- ui ---------- */
+function toast(msg,bad){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.innerHTML=(bad?ic('alert'):ic('checkc'))+esc(msg);document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function modal({title,body,foot,lg,onOpen}){
+ const ov=document.createElement('div');ov.className='ov';
+ ov.innerHTML=`<div class="modal ${lg?'lg':''}"><div class="mh"><h2>${title}</h2><button class="btn ic" data-x>${ic('x')}</button></div><div class="mb">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}</div>`;
+ const close=()=>ov.remove();
+ ov.addEventListener('mousedown',e=>{if(e.target===ov)close()});
+ $('[data-x]',ov).onclick=close;
+ const esck=e=>{if(e.key==='Escape'){close();document.removeEventListener('keydown',esck)}};document.addEventListener('keydown',esck);
+ document.body.appendChild(ov);onOpen&&onOpen(ov,close);
+ const f=$('input:not([type=hidden]),select',ov);f&&setTimeout(()=>f.focus(),50);
+ return{ov,close};
+}
+function formModal({title,fields,values={},onSave,lg,extra}){
+ const v=values;
+ const fh=fields.map(f=>{
+  if(f.type==='html')return f.html;
+  const val=v[f.k]??f.def??'';let inp;
+  if(f.type==='select')inp=`<select class="sel" name="${f.k}" ${f.req?'required':''}>${f.opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(val)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+  else if(f.type==='textarea')inp=`<textarea class="txt" name="${f.k}">${esc(val)}</textarea>`;
+  else if(f.type==='days')inp=`<div class="dayc">${dayOrder.map(d=>`<label><input type="checkbox" name="${f.k}" value="${d}" ${(val||[]).includes(d)?'checked':''}><span>${dname(d)}</span></label>`).join('')}</div>`;
+  else if(f.type==='color')inp=`<div class="sw">${COLORS.map(c=>`<label><input type="radio" name="${f.k}" value="${c}" hidden ${c===(val||COLORS[0])?'checked':''}><button type="button" style="background:${c}" class="${c===(val||COLORS[0])?'on':''}" data-c="${c}"></button></label>`).join('')}</div>`;
+  else inp=`<input class="inp" name="${f.k}" type="${f.type||'text'}" value="${esc(val)}" ${f.req?'required':''} ${f.step?`step="${f.step}"`:''} ${f.min!=null?`min="${f.min}"`:''} ${f.ph?`placeholder="${esc(f.ph)}"`:''}>`;
+  return `<div class="field" style="${f.full?'grid-column:1/-1':''}"><label>${f.l}</label>${inp}</div>`;
+ }).join('');
+ const m=modal({title,lg,body:`<form id="mf"><div class="f2">${fh}</div>${extra||''}</form>`,foot:`<button class="btn" data-x2>${t('cancel')}</button><button class="btn pri" form="mf">${ic('check','sm')} ${t('save')}</button>`,
+ onOpen:(ov,close)=>{
+  $('[data-x2]',ov).onclick=close;
+  $$('.sw button',ov).forEach(b=>b.onclick=()=>{$$('.sw button',ov).forEach(x=>x.classList.remove('on'));b.classList.add('on');b.previousElementSibling.checked=true});
+  $('#mf',ov).onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),o={};
+   fields.forEach(f=>{if(f.type==='html')return;if(f.type==='days')o[f.k]=fd.getAll(f.k).map(Number);else{let x=fd.get(f.k);if(f.type==='number')x=x===''?null:Number(x);else if(x==='')x=f.nullable===false?'':null;o[f.k]=x}});
+   const btn=$('button.pri',ov);btn.disabled=true;
+   try{await onSave(o,fd);close();toast(t('saved'))}catch(er){console.error(er);toast(er.message||t('err'),true);btn.disabled=false}};
+ }});
+ return m;
+}
+const confirmDel=(fn)=>{if(confirm(t('confirm_del')))fn()};
+const guard=async fn=>{try{await fn()}catch(e){console.error(e);toast(e.message||t('err'),true)}};
+const empty=(m)=>`<div class="empty">${ic('book')}<div>${m||t('no_data')}</div></div>`;
+const kpi=(tone,icon,v,l,d)=>`<div class="card kpi tone-${tone}"><div class="ico">${ic(icon)}</div><div class="v">${v}</div><div class="l">${l}</div>${d?`<div class="d">${d}</div>`:''}</div>`;
+const gchip=g=>`<span class="chip" style="background:${g.color}">${esc(g.name)}</span>`;
+function csv(name,rows){const b=new Blob(['\ufeff'+rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}
+const statusBadge=s=>`<span class="badge ${s==='paid'?'ok':s==='partial'?'warn':'bad'}">${t(s)}</span>`;

@@ -1,0 +1,123 @@
+const VIEWS={};
+function barChart(data,h=250){
+ // data: [{l,a,b}] a=revenue b=expense
+ const W=640,H=h,pl=44,pb=28,pt=10,n=data.length,max=Math.max(1,...data.flatMap(d=>[d.a,d.b]))*1.12;
+ const bw=(W-pl)/n,y=v=>pt+(H-pt-pb)*(1-v/max);
+ let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6366f1"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>`;
+ for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);s+=`<line x1="${pl}" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pl-8}" y="${yy+4}" text-anchor="end">${v>=1000?Math.round(v/1000)+'k':Math.round(v)}</text>`}
+ data.forEach((d,i)=>{const x=pl+bw*i+bw*.18,w=bw*.28;
+  s+=`<g><title>${d.l}: ${money(d.a)} / ${money(d.b)}</title><rect x="${x}" y="${y(d.a)}" width="${w}" height="${H-pb-y(d.a)}" rx="6" fill="url(#g1)"/><rect x="${x+w+4}" y="${y(d.b)}" width="${w}" height="${H-pb-y(d.b)}" rx="6" fill="url(#g2)"/><text x="${x+w}" y="${H-8}" text-anchor="middle">${d.l}</text></g>`});
+ return s+'</svg>';
+}
+function donut(parts,size=170){
+ const tot=parts.reduce((a,p)=>a+p.v,0)||1;let acc=0,r=58,c=2*Math.PI*r;
+ let s=`<svg viewBox="0 0 160 160" width="${size}" height="${size}"><circle cx="80" cy="80" r="${r}" fill="none" stroke="var(--card2)" stroke-width="22"/>`;
+ parts.forEach(p=>{const len=c*p.v/tot;s+=`<circle cx="80" cy="80" r="${r}" fill="none" stroke="${p.c}" stroke-width="22" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-acc}" transform="rotate(-90 80 80)"><title>${esc(p.l)}: ${money(p.v)}</title></circle>`;acc+=len});
+ return s+`<text x="80" y="76" text-anchor="middle" style="font-size:11px;fill:var(--ink3)">${t('total')}</text><text x="80" y="96" text-anchor="middle" style="font-size:16px;font-weight:800;fill:var(--ink)">${num(tot)}</text></svg>`;
+}
+VIEWS.dashboard=el=>{
+ const now=new Date(),mk=mkey(now),wd=now.getDay();
+ const dues=duesFor(mk),out=dues.reduce((a,r)=>a+r.rem,0),coll=monthIncome(mk);
+ const act=S.students.filter(s=>s.status==='active').length;
+ const ag=S.groups.filter(g=>g.active);
+ const todayG=ag.filter(g=>g.days.includes(wd)).sort((a,b)=>a.start_time.localeCompare(b.start_time));
+ const d30=ymd(new Date(Date.now()-30*864e5));const st=attStats(a=>a.date>=d30);
+ const hrs=now.getHours();
+ const months=[];for(let i=5;i>=0;i--){const k=addM(mk,-i);months.push({l:mname(k),a:monthIncome(k),b:monthExp(k)+0})}
+ const late=dues.filter(r=>r.rem>0).sort((a,b)=>b.rem-a.rem);
+ const lateBy={};late.forEach(r=>{const x=lateBy[r.st.id]??={st:r.st,rem:0};x.rem+=r.rem});
+ const lateList=Object.values(lateBy).sort((a,b)=>b.rem-a.rem).slice(0,6);
+ const lastP=[...S.payments].sort((a,b)=>b.paid_at.localeCompare(a.paid_at)).slice(0,6);
+ const gAtt=ag.map(g=>({g,r:attStats(a=>a.group_id===g.id&&a.date>=d30).rate})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r).slice(0,6);
+ const first=(IX.set.center?.name||'');
+ el.innerHTML=`
+ ${IX.set.demo===true||IX.set.demo==='true'?`<div class="card" style="background:var(--warnsoft);border-color:var(--warn);margin-bottom:18px;padding:12px 18px;display:flex;gap:10px;align-items:center">${ic('alert')}<b>${t('demo_banner')}</b></div>`:''}
+ <div class="hero"><div class="grow"><h2>${hrs<17?t('hello'):t('hello2')}, ${esc(first)}</h2><p>${t('hero_s')} · ${now.toLocaleDateString(LANG==='ar'?'ar-EG-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long'})}</p></div><a class="btn" href="#/attendance">${ic('checkc','sm')} ${t('take_att')}</a><a class="btn" href="#/fees">${ic('wallet','sm')} ${t('fees')}</a></div>
+ <div class="grid g4" style="margin-bottom:18px">
+  ${kpi('acc','users',num(act),t('k_students'),`${S.students.length} ${t('students_n')}`)}
+  ${kpi('info','layers',num(ag.length),t('k_groups'),`${S.teachers.filter(x=>x.active).length} ${t('teachers')}`)}
+  ${kpi('ok','wallet',money(coll),t('k_collected'),`${pct(dues.reduce((a,r)=>a+r.fee,0)?coll/dues.reduce((a,r)=>a+r.fee,0):null)} ${t('coll_rate')}`)}
+  ${kpi('bad','alert',money(out),t('k_due'),`${late.length} ${t('dues')}`)}
+ </div>
+ <div class="grid g21" style="margin-bottom:18px">
+  <div class="card"><h3><span class="grow">${t('rev_exp')}</span><span class="legend"><span><i style="background:#6366f1"></i>${t('revenue')}</span><span><i style="background:#f59e0b"></i>${t('expense')}</span></span></h3>${barChart(months)}</div>
+  <div class="card"><h3>${ic('clock')} <span class="grow">${t('today_sess')}</span><span class="badge acc">${todayG.length}</span></h3>
+   <div class="list">${todayG.length?todayG.map(g=>`<a class="sess" href="#/attendance/${g.id}"><div class="t">${hm12(g.start_time).split(' ')[0]}<small>${hm12(g.start_time).split(' ')[1]}</small></div><div class="bar2" style="background:${g.color}"></div><div style="flex:1"><b>${esc(g.name)}</b><div class="mut" style="font-size:13px">${esc(IX.teacher[g.teacher_id]?.name||'')} · ${esc(IX.room[g.room_id]?.name||'')}</div></div><span class="badge">${(IX.enrByGroup[g.id]||[]).length}</span></a>`).join(''):empty(t('no_sess'))}</div></div>
+ </div>
+ <div class="grid g3">
+  <div class="card"><h3>${ic('alert')} ${t('late_payers')}</h3><div class="list">${lateList.length?lateList.map(x=>`<a class="row sp" href="#/students/${x.st.id}"><div class="who">${avatar(x.st.name)}<div><b>${esc(x.st.name)}</b><small>${gradeL(x.st.grade||'')}</small></div></div><span class="badge bad">${money(x.rem)}</span></a>`).join(''):empty(t('no_late'))}</div></div>
+  <div class="card"><h3>${ic('receipt')} ${t('last_pay')}</h3><div class="list">${lastP.map(p=>`<div class="row sp"><div class="who">${avatar(IX.student[p.student_id]?.name||'?')}<div><b>${esc(IX.student[p.student_id]?.name||'')}</b><small>${fdate(p.paid_at)} · ${t(p.method)}</small></div></div><span class="badge ok">${money(p.amount)}</span></div>`).join('')}</div></div>
+  <div class="card"><h3>${ic('trend')} ${t('att_by_group')}</h3><div class="list">${gAtt.map(x=>`<div><div class="row sp" style="margin-bottom:6px"><b style="font-size:14px">${esc(x.g.name)}</b><span class="badge ${x.r>.85?'ok':x.r>.7?'warn':'bad'}">${pct(x.r)}</span></div><div class="prog"><i style="width:${x.r*100}%;background:${x.g.color}"></i></div></div>`).join('')}</div></div>
+ </div>`;
+};
+/* ---------- students ---------- */
+let stuQ={q:'',grade:'',status:'active',group:''};
+VIEWS.students=(el,arg)=>{
+ if(arg)return studentProfile(el,+arg);
+ const mk=mkey(new Date());
+ const draw=()=>{
+  const q=stuQ.q.trim().toLowerCase();
+  const rows=S.students.filter(s=>(!q||(s.name+' '+(s.phone||'')+' '+(s.parent_phone||'')+' '+(s.code||'')).toLowerCase().includes(q))&&(!stuQ.grade||s.grade===stuQ.grade)&&(!stuQ.status||s.status===stuQ.status)&&(!stuQ.group||(IX.enrByStudent[s.id]||[]).some(e=>String(e.group_id)===stuQ.group)));
+  const dueMap={};duesFor(mk).forEach(r=>dueMap[r.st.id]=(dueMap[r.st.id]||0)+r.rem);
+  $('#stbody').innerHTML=rows.length?rows.map(s=>`<tr class="click" data-id="${s.id}"><td class="num mut">${esc(s.code||'')}</td><td><div class="who">${avatar(s.name)}<div><b>${esc(s.name)}</b><small>${esc(s.school||'')}</small></div></div></td><td>${gradeL(s.grade||'')}</td><td><div class="chips">${(IX.enrByStudent[s.id]||[]).map(e=>IX.group[e.group_id]).filter(Boolean).map(g=>`<span class="chip" style="background:${g.color}">${esc(subjL(g.subject))}</span>`).join('')}</div></td><td class="num" dir="ltr">${esc(s.parent_phone||s.phone||'')}</td><td>${dueMap[s.id]?`<span class="badge bad">${money(dueMap[s.id])}</span>`:`<span class="badge ok">${t('paid')}</span>`}</td><td>${s.status==='active'?'':`<span class="badge">${t('inactive')}</span>`}</td></tr>`).join(''):`<tr><td colspan="7">${empty()}</td></tr>`;
+  $('#stcount').textContent=rows.length+' '+t('results');
+  $$('#stbody tr.click').forEach(tr=>tr.onclick=()=>location.hash='#/students/'+tr.dataset.id);
+ };
+ el.innerHTML=`<div class="bar"><div class="search" style="cursor:text;flex:1;max-width:420px">${ic('search','sm')}<input id="sq" class="inp" style="border:0;background:transparent;padding:0" placeholder="${t('search')}..." value="${esc(stuQ.q)}"></div>
+ <select class="sel" id="sg" style="width:auto"><option value="">${t('grade')}: ${t('all')}</option>${GRADES.map(g=>`<option value="${g}" ${stuQ.grade===g?'selected':''}>${gradeL(g)}</option>`).join('')}</select>
+ <select class="sel" id="sgr" style="width:auto"><option value="">${t('groups')}: ${t('all')}</option>${S.groups.map(g=>`<option value="${g.id}" ${stuQ.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select>
+ <select class="sel" id="ss" style="width:auto"><option value="">${t('status')}: ${t('all')}</option><option value="active" ${stuQ.status==='active'?'selected':''}>${t('active')}</option><option value="inactive" ${stuQ.status==='inactive'?'selected':''}>${t('inactive')}</option></select>
+ <span class="mut" id="stcount"></span><span class="grow"></span>
+ <button class="btn" id="exp">${ic('download','sm')} ${t('export')}</button><button class="btn pri" id="add">${ic('plus','sm')} ${t('add_student')}</button></div>
+ <div class="card tcard"><div style="overflow:auto"><table class="tbl"><thead><tr><th>${t('code')}</th><th>${t('name')}</th><th>${t('grade')}</th><th>${t('student_groups')}</th><th>${t('parent_phone')}</th><th>${t('due_now')}</th><th></th></tr></thead><tbody id="stbody"></tbody></table></div></div>`;
+ draw();
+ $('#sq').oninput=e=>{stuQ.q=e.target.value;draw()};$('#sg').onchange=e=>{stuQ.grade=e.target.value;draw()};$('#ss').onchange=e=>{stuQ.status=e.target.value;draw()};$('#sgr').onchange=e=>{stuQ.group=e.target.value;draw()};
+ $('#add').onclick=()=>studentForm();
+ $('#exp').onclick=()=>csv('students.csv',[[t('code'),t('name'),t('grade'),t('phone'),t('parent'),t('parent_phone'),t('school')],...S.students.map(s=>[s.code,s.name,s.grade,s.phone,s.parent_name,s.parent_phone,s.school])]);
+};
+function studentForm(s){
+ const nextCode='S-'+String(Math.max(0,...S.students.map(x=>parseInt((x.code||'').replace(/\D/g,''))||0))+1).padStart(4,'0');
+ formModal({title:s?t('edit_student'):t('add_student'),values:s||{code:nextCode,status:'active',joined_at:today()},lg:true,
+ fields:[{k:'name',l:t('name'),req:1,full:1},{k:'phone',l:t('phone')},{k:'grade',l:t('grade'),type:'select',opts:GRADES.map(g=>[g,gradeL(g)]),req:1},{k:'parent_name',l:t('parent')},{k:'parent_phone',l:t('parent_phone')},{k:'school',l:t('school')},{k:'code',l:t('code')},{k:'joined_at',l:t('joined'),type:'date'},{k:'status',l:t('status'),type:'select',opts:[['active',t('active')],['inactive',t('inactive')]]},{k:'notes',l:t('notes'),type:'textarea',full:1}],
+ onSave:async o=>{const r=await dbSave('students',s?{...o,id:s.id}:o);rerender();if(!s)location.hash='#/students/'+r.id}});
+}
+function studentProfile(el,id){
+ const s=IX.student[id];if(!s){el.innerHTML=empty();return}
+ const mk=mkey(new Date());
+ const enr=IX.enrByStudent[id]||[];
+ const pays=S.payments.filter(p=>p.student_id===id).sort((a,b)=>b.paid_at.localeCompare(a.paid_at));
+ const att=S.attendance.filter(a=>a.student_id===id).sort((a,b)=>b.date.localeCompare(a.date));
+ const st=attStats(a=>a.student_id===id);
+ const scores=S.exam_scores.filter(x=>x.student_id===id).map(x=>({...x,ex:IX.exam[x.exam_id]})).filter(x=>x.ex).sort((a,b)=>b.ex.date.localeCompare(a.ex.date));
+ const due=stuDue(id,mk),paidAll=pays.reduce((a,p)=>a+Number(p.amount),0);
+ el.innerHTML=`<div class="bar"><a class="btn" href="#/students">${ic('x','sm')} ${t('students')}</a><span class="grow"></span>
+  <a class="btn" target="_blank" href="${waLink(s.parent_phone||s.phone,(LANG==='ar'?`السلام عليكم، بخصوص الطالب ${s.name} - ${centerName()}`:`Hello, regarding ${s.name} - ${centerName()}`))}">${ic('msg','sm')} ${t('whatsapp')}</a>
+  <button class="btn" id="ed">${ic('edit','sm')} ${t('edit')}</button><button class="btn bad" id="dl">${ic('trash','sm')} ${t('del')}</button></div>
+ <div class="grid g21" style="align-items:start"><div class="grid">
+  <div class="card"><div class="row" style="gap:18px">${avatar(s.name,72)}
+   <div style="flex:1"><h2 style="font-size:24px">${esc(s.name)}</h2><div class="mut">${esc(s.code||'')} · ${gradeL(s.grade||'')} · ${esc(s.school||'')}</div>
+   <div class="row" style="margin-top:10px;gap:20px;flex-wrap:wrap"><span class="row" style="gap:6px">${ic('phone','sm')}<span dir="ltr">${esc(s.phone||'—')}</span></span><span class="row" style="gap:6px">${ic('user','sm')}${esc(s.parent_name||'—')} <span dir="ltr" class="mut">${esc(s.parent_phone||'')}</span></span><span class="row" style="gap:6px">${ic('cal','sm')}${fdate(s.joined_at)}</span></div></div></div>
+   ${s.notes?`<p class="mut" style="margin-top:14px">${esc(s.notes)}</p>`:''}</div>
+  <div class="card"><h3><span class="grow">${t('student_groups')}</span><button class="btn sm" id="enr">${ic('plus','sm')} ${t('enroll')}</button></h3>
+   ${enr.length?`<table class="tbl"><tbody>${enr.map(e=>{const g=IX.group[e.group_id];if(!g)return '';const dr=duesFor(mk).find(r=>r.e.id===e.id);return `<tr><td><span class="chip" style="background:${g.color}">${esc(g.name)}</span></td><td>${esc(IX.teacher[g.teacher_id]?.name||'')}</td><td class="num">${g.days.map(d=>dshort(d)).join('، ')} ${hm12(g.start_time)}</td><td class="num">${money(enrFee(e))}</td><td>${dr?statusBadge(dr.status):''}</td><td style="text-align:end">${dr&&dr.rem>0?`<button class="btn sm pri" data-pay="${e.id}">${t('collect')}</button> `:''}<button class="btn sm bad ic" data-un="${e.id}">${ic('x','sm')}</button></td></tr>`}).join('')}</tbody></table>`:empty()}</div>
+  <div class="card"><h3>${ic('receipt')} ${t('pay_history')}</h3>${pays.length?`<table class="tbl"><thead><tr><th>#</th><th>${t('date')}</th><th>${t('month')}</th><th>${t('groups')}</th><th>${t('amount')}</th><th></th></tr></thead><tbody>${pays.slice(0,12).map(p=>`<tr><td class="num mut">${p.receipt_no}</td><td>${fdate(p.paid_at)}</td><td>${mname(p.month,1)}</td><td>${esc(IX.group[p.group_id]?.name||'')}</td><td class="num"><b>${money(p.amount)}</b></td><td><button class="btn sm ic" data-rc="${p.id}">${ic('printer','sm')}</button></td></tr>`).join('')}</tbody></table>`:empty()}</div></div>
+ <div class="grid">
+  <div class="grid g2"><div class="card kpi tone-${due?'bad':'ok'}"><div class="ico">${ic('wallet')}</div><div class="v" style="font-size:24px">${money(due)}</div><div class="l">${t('due_now')}</div></div>
+  <div class="card kpi tone-${st.rate==null?'info':st.rate>.85?'ok':st.rate>.7?'warn':'bad'}"><div class="ico">${ic('checkc')}</div><div class="v" style="font-size:24px">${pct(st.rate)}</div><div class="l">${t('att_rate')}</div></div></div>
+  <div class="card"><h3>${ic('star')} ${t('exam_results')}</h3>${scores.length?`<div class="list">${scores.slice(0,8).map(x=>`<div><div class="row sp"><div><b>${esc(x.ex.title)}</b><div class="mut" style="font-size:12px">${esc(IX.group[x.ex.group_id]?.name||'')}</div></div><span class="badge ${x.score/x.ex.max_score>=.85?'ok':x.score/x.ex.max_score>=.5?'warn':'bad'}">${x.score}/${x.ex.max_score}</span></div></div>`).join('')}</div>`:empty()}</div>
+  <div class="card"><h3>${ic('checkc')} ${t('att_history')}</h3><div class="chips" style="gap:5px">${att.slice(0,30).map(a=>`<span title="${fdate(a.date)} - ${esc(IX.group[a.group_id]?.name||'')}" class="badge ${a.status==='present'?'ok':a.status==='late'?'warn':a.status==='absent'?'bad':'info'}" style="min-width:40px;justify-content:center">${a.date.slice(8)}/${a.date.slice(5,7)}</span>`).join('')||empty()}</div></div>
+ </div></div>`;
+ $('#ed').onclick=()=>studentForm(s);
+ $('#dl').onclick=()=>confirmDel(()=>guard(async()=>{await dbDel('students',id);toast(t('deleted'));location.hash='#/students'}));
+ $('#enr').onclick=()=>enrollForm(id);
+ $$('[data-un]').forEach(b=>b.onclick=()=>confirmDel(()=>guard(async()=>{await dbDel('enrollments',+b.dataset.un);rerender()})));
+ $$('[data-pay]').forEach(b=>b.onclick=()=>{const e=S.enrollments.find(x=>x.id==b.dataset.pay);const r=duesFor(mk).find(r=>r.e.id===e.id);payForm(r,mk)});
+ $$('[data-rc]').forEach(b=>b.onclick=()=>printReceipt(S.payments.find(p=>p.id==b.dataset.rc)));
+}
+function enrollForm(sid){
+ const have=new Set((IX.enrByStudent[sid]||[]).map(e=>e.group_id));
+ const opts=S.groups.filter(g=>g.active&&!have.has(g.id));
+ if(!opts.length){toast(t('no_data'),true);return}
+ formModal({title:t('enroll'),fields:[{k:'group_id',l:t('groups'),type:'select',opts:opts.map(g=>[g.id,`${g.name} - ${money(g.fee)}`]),req:1,full:1},{k:'fee_override',l:t('fee')+' ('+t('edit')+')',type:'number',min:0,full:1},{k:'started_on',l:t('date'),type:'date',def:today(),full:1}],
+ onSave:async o=>{await dbSave('enrollments',{student_id:sid,group_id:+o.group_id,fee_override:o.fee_override,started_on:o.started_on||today()});rerender()}});
+}
