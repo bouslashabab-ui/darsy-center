@@ -1,0 +1,55 @@
+name: Build apps
+on:
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: Build APK
+        working-directory: shell/android
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../ZainCenter.apk
+      - uses: actions/upload-artifact@v4
+        with: {name: apk, path: shell/android/ZainCenter.apk}
+  windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [x64, ia32]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Package
+        working-directory: shell/desktop
+        shell: pwsh
+        run: |
+          npm install
+          npx electron-packager . ZainCenter --platform=win32 --arch=${{ matrix.arch }} --out=out --electron-version=22.3.27 --overwrite
+          Compress-Archive -Path "out/ZainCenter-win32-${{ matrix.arch }}" -DestinationPath "ZainCenter-Windows-${{ matrix.arch }}.zip"
+      - uses: actions/upload-artifact@v4
+        with: {name: "win-${{ matrix.arch }}", path: "shell/desktop/ZainCenter-Windows-${{ matrix.arch }}.zip"}
+  release:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: dist, merge-multiple: true}
+      - name: Publish release
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          ls -la dist
+          gh release delete builds -y --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create builds dist/* --repo "$GITHUB_REPOSITORY" --title "Zain Center builds" --notes "Android APK and Windows 64-bit and 32-bit builds."
