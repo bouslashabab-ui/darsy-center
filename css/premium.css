@@ -522,3 +522,4 @@ html[data-lite="1"] .fxl{display:none}
 #lgclk{position:fixed;top:16px;inset-inline-start:16px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 @media(max-width:700px){#lgclk{top:8px;inset-inline-start:8px;padding:3px;gap:0}#lgclk>div{display:none}}
 .ln-clock{display:none!important}
+@media(max-width:700px){.fx3:nth-child(n+3){display:none}}
