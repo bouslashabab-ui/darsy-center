@@ -24,6 +24,7 @@ function loginView(){
  <div class="field" ${lu?'style="display:none"':''}><label>${t('email')}</label><input class="inp" type="email" name="email" required autocomplete="username" dir="ltr" value="${lu?esc(lu.email):''}"></div><div class="field"><label>${t('password')}</label><input class="inp" type="password" name="pw" required autocomplete="current-password" dir="ltr"></div>
  <label class="chk"><input type="checkbox" name="rem" ${lu||!last?'checked':''}> ${t('remember')}</label><button class="btn pri wide" id="lb">${t('signin')}</button></form></div></div>`;
  $('#lg').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);loginView()};
+ fitLogin();setTimeout(fitLogin,300);if(document.fonts)document.fonts.ready.then(fitLogin);if(!window._fl){window._fl=1;addEventListener('resize',()=>fitLogin())}
  if(lu){$('#nu').onclick=()=>{localStorage.removeItem('lastUser');loginView()};setTimeout(()=>$('input[name=pw]').focus(),100)}
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#lb').disabled=true;$('#lb').textContent=t('signing');
   const{error}=await sb.auth.signInWithPassword({email:f.get('email').trim(),password:f.get('pw')});
@@ -67,6 +68,10 @@ function lsArt(ar){
  <div class="ind-prev"><div class="ip-top"><b>${ar?'نظرة عامة':'Overview'}</b><i></i><i></i><i></i></div><div class="ip-k"><div class="dk"><small>${ar?'الطلاب':'Students'}</small><b>•••</b></div><div><small>${ar?'التحصيل':'Collected'}</small><b>•••</b></div><div><small>${ar?'الحضور':'Attendance'}</small><b>•••</b></div></div>
  <svg viewBox="0 0 300 90" class="ip-c">${[30,48,40,62,52,74,60,80,66,70].map((h,i)=>`<rect x="${8+i*29}" y="${88-h}" width="16" height="${h}" rx="5" style="animation-delay:${i*80}ms"/>`).join('')}</svg></div></div>`;
 }
+function fitLogin(){const f=document.querySelector('.ls-form form'),w=document.querySelector('.ls-form');if(!f||!w)return;
+ f.style.zoom=1;f.style.height='auto';f.style.flex='none';if(!matchMedia('(min-width:701px) and (orientation:portrait)').matches)return;
+ const ph=w.clientHeight,pw=w.clientWidth*0.86,fh=f.getBoundingClientRect().height,fw=Math.min(f.getBoundingClientRect().width,460);
+ f.style.zoom=Math.max(1,Math.min(ph*0.9/fh,pw/fw,2.6)).toFixed(2)}
 function loginSoft(lu,last){
  const ar=LANG==='ar';
  root.innerHTML=`<div class="login ls"><div class="ls-bg"></div><div class="ls-card"><div class="ls-form"><form id="lf"><div class="row sp" style="margin-bottom:26px"><span class="brand"><span class="logo">${ic('book')}</span>${t('app')}</span><button type="button" class="btn sm" id="lg">${ic('globe','sm')} ${ar?'English':'العربية'}</button></div>
@@ -74,6 +79,8 @@ function loginSoft(lu,last){
  <div class="field" ${lu?'style="display:none"':''}><label>${t('email')}</label><input class="inp" type="email" name="email" required autocomplete="username" dir="ltr" value="${lu?esc(lu.email):''}"></div><div class="field"><label>${t('password')}</label><input class="inp" type="password" name="pw" required autocomplete="current-password" dir="ltr"></div>
  <label class="chk"><input type="checkbox" name="rem" ${lu||!last?'checked':''}> ${t('remember')}</label><button class="btn pri wide" id="lb">${t('signin')}</button><div class="ls-foot">${t('tag')}</div></form></div>
  <div class="ls-art">${lsArt(ar)}</div></div></div>`;
+fitLogin();setTimeout(fitLogin,300);if(document.fonts)document.fonts.ready.then(fitLogin);
+ document.querySelectorAll('.ls-art svg').forEach(s=>s.setAttribute('preserveAspectRatio',['soft','pearl','educare'].includes(document.documentElement.dataset.skin)?'xMidYMid meet':'xMidYMid slice'));
  $('#lg').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);loginView()};
  if(lu){$('#nu').onclick=()=>{localStorage.removeItem('lastUser');loginView()};setTimeout(()=>$('input[name=pw]').focus(),100)}
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#lb').disabled=true;$('#lb').textContent=t('signing');
