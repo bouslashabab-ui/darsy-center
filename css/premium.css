@@ -813,3 +813,12 @@ body:has(.login.zl) .lgbig{white-space:nowrap}body:has(.login.zl) .lb-txt b{font
 .pills button:hover{color:var(--ink);transform:translateY(-1px)}
 .pills button.on{background:linear-gradient(135deg,var(--acc),#22d3ee);color:#04141d;box-shadow:0 8px 20px -6px var(--acc);animation:plp .35s}
 @keyframes plp{from{transform:scale(.88)}}
+/* sound toggle */
+#snd-t{position:fixed;z-index:200;inset-block-end:92px;inset-inline-end:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(12,20,38,.82);backdrop-filter:blur(10px);color:#e8f4ff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -6px #000;transition:.25s}
+#snd-t:hover{transform:scale(1.1)}#snd-t.off{color:#ff9aa8;opacity:.8}
+@media(min-width:821px){#snd-t{inset-block-end:18px}}
+/* travelling light around the login panel */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.login.zl .zl-card::after{content:'';position:absolute;inset:-3px;border-radius:27px;padding:4px;pointer-events:none;z-index:5;background:conic-gradient(from var(--ang),transparent 0 62%,rgba(34,211,238,.15) 72%,#22d3ee 88%,#fff 96%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lang 3.6s linear infinite;filter:drop-shadow(0 0 7px #22d3ee) drop-shadow(0 0 16px rgba(34,211,238,.6))}
+@keyframes lang{to{--ang:360deg}}
+[data-lite] .login.zl .zl-card::after{display:none}
