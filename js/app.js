@@ -1,6 +1,6 @@
 function setAccent(c){localStorage.setItem('acc',c);const r=document.documentElement.style;r.setProperty('--acc',c);const cm=window.CSS&&CSS.supports&&CSS.supports('color','color-mix(in srgb,red,blue)');r.setProperty('--acc2',cm?`color-mix(in srgb,${c} 70%,#a855f7)`:c);r.setProperty('--accsoft',!cm?c+'22':`color-mix(in srgb,${c} 12%,var(--card))`)}
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.title=t('app')+' | '+t('tag')}
-setSkin(localStorage.getItem('skin')||'soft');
+setSkin(localStorage.getItem('skin')||'clay');
 if(localStorage.getItem('lite')==='1'||(localStorage.getItem('lite')===null&&/Windows NT (5|6\.0|6\.1)/.test(navigator.userAgent)))setLite(true);
 applyLang();
 const root=document.getElementById('root');
@@ -49,6 +49,8 @@ function loginNew(lu,last){
 function lsArt(ar){
  const sk=document.documentElement.dataset.skin;
  const f=[['checkc',ar?'تسجيل الحضور بضغطة':'One-tap attendance',ar?'من الموبايل أو اللابتوب':'Phone or laptop'],['wallet',ar?'متابعة المصاريف والمتأخرات':'Fees and overdue tracking',ar?'تذكير بالمستحقات':'Dues at a glance'],['cal',ar?'جدول أسبوعي ذكي':'Smart weekly timetable',ar?'بدون تعارض':'No clashes']];
+ if(sk==='clay')return ART4;
+ if(sk==='pearl')return `<div class="pl"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="pl-art">${ART3}</div></div>`;
  if(sk==='dusk')return `<div class="flute"><div class="fl-glow"></div>${ART3}<div class="fl-rib"></div><div class="fl-txt"><span class="ln-pill2">${ar?'سنتر ذكي':'Smart center'}</span><h3>${ar?'كل سنترك<br>تحت السيطرة':'Your center,<br>fully in control'}</h3></div></div>`;
  if(sk==='peach')return `<div class="pph">${ART3}<div class="pp-txt"><span class="ln-pill2">${ar?'موثوق من مدرسين كتير':'Made for tutors'}</span><h3>${ar?'الطريقة الحديثة لإدارة سنترك':'The modern way to run your center'}</h3><div class="pp-f">${f.map(x=>`<div><i>${ic(x[0],'sm')}</i><span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div></div></div>`;
  return `<div class="ind"><div class="ind-art">${ART3}</div><div class="ind-txt"><h3>${ar?'إدارة سنتر أسهل وقرارات أذكى':'Effortless center management'}</h3><p>${ar?'حضور، مصاريف وتقارير في لوحة واحدة قوية.':'Attendance, fees and reports in one powerful dashboard.'}</p></div>
