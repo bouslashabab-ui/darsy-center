@@ -35,8 +35,8 @@
  function loginClk(){const l=document.querySelector('.login');let c=document.getElementById('lgclk');if(!l){if(c)c.remove();return}['aib','aip'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});if(!c){c=document.createElement('div');c.id='lgclk';c.className='clk';document.body.appendChild(c);if(window.clock)clock('lgclk')}}
  new MutationObserver(()=>{clearTimeout(loginClk.t);loginClk.t=setTimeout(loginClk,60)}).observe(document.body,{childList:true,subtree:true});loginClk();
 
- const LOGSK=['peach','soft','clay','pearl','dusk','educare','notebook','chalk'];
- function loginSw(){const l=document.querySelector('.login');let c=document.getElementById('lgsw');if(!l){if(c)c.remove();return}
+ window.LOGSK=['peach','soft','clay','pearl','dusk','educare','notebook','chalk'];
+ function loginSw(){const l=document.querySelector('.login');let c=document.getElementById('lgsw');if(c)c.remove();return;
   const cur=document.documentElement.dataset.skin;
   if(c&&c.dataset.cur===cur&&c.dataset.lang===LANG)return;if(c)c.remove();
   c=document.createElement('div');c.id='lgsw';c.dataset.cur=cur;c.dataset.lang=LANG;

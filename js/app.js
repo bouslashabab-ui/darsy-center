@@ -13,7 +13,7 @@ const LART=`<div class="art"><div class="blob" style="width:380px;height:380px;b
  const lc=()=>{const e=$('#lclk');if(!e)return;e.textContent=new Date().toLocaleString(LANG==='ar'?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',second:'2-digit'});setTimeout(lc,1000)};lc();
 const LV={midnight:'center',neon:'center',ocean:'center',sunset:'center'};
 function loginView(){
- if(!localStorage.getItem('skin2'))setSkin('peach',true);
+ setSkin(localStorage.getItem('loginSkin')||'peach',true);
  applyLang();const last=localStorage.getItem('lastUser');let lu=null;try{lu=JSON.parse(last)}catch(e){}
  const lv=LV[document.documentElement.dataset.skin]||'split';
  if(SOFTSK.includes(document.documentElement.dataset.skin)){loginSoft(lu,last);return}
@@ -82,7 +82,7 @@ function loginSoft(lu,last){
   if(f.get('rem'))localStorage.setItem('lastUser',JSON.stringify({email:f.get('email').trim()}));else localStorage.removeItem('lastUser');
   boot()};
 }
-function shell(){if(!localStorage.getItem("skin2"))setSkin("soft",true);
+function shell(){setSkin(localStorage.getItem("skin2")||"soft",true);
  applyLang();
  root.innerHTML=`<div class="app"><aside class="side" id="side"><div class="brand"><span class="logo">${ic('book')}</span><div><span id="bn">${esc(centerName())}</span><small>${t('app')} · ${t('tag')}</small></div></div>
  <nav class="nav">${NAV.filter(n=>n[1]&&PRIM.includes(n[0])).map(n=>`<a href="#/${n[0]}" data-r="${n[0]}">${ic(n[1])}<span>${t(n[0])}</span></a>`).join('')}<div class="mnu" id="mnu"><button type="button" class="mbtn" id="mbtn">${ic('menu','sm')}<span>${LANG==='ar'?'المزيد':'More'}</span></button><div class="pop">${NAV.filter(n=>n[1]&&!PRIM.includes(n[0])).map(n=>`<a href="#/${n[0]}" data-r="${n[0]}">${ic(n[1])}<span>${t(n[0])}</span></a>`).join('')}<a href="javascript:void 0" id="lo2">${ic('logout')||''}<span>${t('logout')}</span></a></div></div></nav>
