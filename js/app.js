@@ -13,9 +13,10 @@ const LART=`<div class="art"><div class="blob" style="width:380px;height:380px;b
  const lc=()=>{const e=$('#lclk');if(!e)return;e.textContent=new Date().toLocaleString(LANG==='ar'?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',second:'2-digit'});setTimeout(lc,1000)};lc();
 const LV={midnight:'center',neon:'center',ocean:'center',sunset:'center'};
 function loginView(){
- const lsk=localStorage.getItem('loginSkin')||'lightbox';setSkin(lsk==='lightbox'?'soft':lsk,true);
+ const lsk=localStorage.getItem('loginSkin')||'zain';setSkin(lsk==='lightbox'?'soft':lsk==='zain'?'dusk':lsk,true);
  applyLang();const last=localStorage.getItem('lastUser');let lu=null;try{lu=JSON.parse(last)}catch(e){}
  if(lsk==='lightbox'){loginLB(lu,last);return}
+ if(lsk==='zain'){loginZain(lu,last);return}
  const lv=LV[document.documentElement.dataset.skin]||'split';
  if(SOFTSK.includes(document.documentElement.dataset.skin)){loginSoft(lu,last);return}
  if(NEWSK.includes(document.documentElement.dataset.skin)){loginNew(lu,last);return}
