@@ -9,7 +9,7 @@
   for(let i=0;i<n;i++){const s=SH[i%SH.length],d=document.createElement('i');d.className='fx3 '+s[0];const sz=22+Math.random()*44,dp=.3+Math.random()*1.1;
    d.style.cssText=`--c1:${s[1]};--c2:${s[2]};width:${sz}px;height:${sz}px;inset-inline-start:${(i*37+8)%92}%;top:${(i*53+6)%86}%;--dp:${dp};animation-delay:${-i*1.3}s;animation-duration:${6+i%4*1.7}s`;
    d.dataset.dp=dp;d.onclick=e=>{e.stopPropagation();burst(e.clientX,e.clientY,s[1],s[2]);d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop')};L.appendChild(d)}
-  host.style.position=host.style.position||'relative';host.appendChild(L);
+  if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(L);
  }
  function burst(x,y,a,b){
   if(lite())return;for(let i=0;i<14;i++){const p=document.createElement('i');p.className='fxp';const ang=Math.random()*6.28,dist=40+Math.random()*80;
