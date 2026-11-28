@@ -17,7 +17,7 @@
  }
  function scan(){
   document.querySelectorAll('.ls-art,.hero').forEach(h=>spawn(h,h.classList.contains('hero')?5:7));
-  document.querySelectorAll('.ls-art svg,.hero .art,.pl-art,.bk3d').forEach(a=>{if(!a.dataset.fx){a.dataset.fx=1;a.classList.add('fxart');a.addEventListener('click',e=>{burst(e.clientX,e.clientY,'#fbbf24','#a78bfa');a.classList.remove('wob');void a.offsetWidth;a.classList.add('wob')})}});
+  document.querySelectorAll('.ls-art svg,.hero .art,.bk3d').forEach(a=>{if(!a.dataset.fx){a.dataset.fx=1;a.classList.add('fxart');a.addEventListener('click',e=>{burst(e.clientX,e.clientY,'#fbbf24','#a78bfa');a.classList.remove('wob');void a.offsetWidth;a.classList.add('wob')})}});
  }
  function frame(){
   raf=0;const w=innerWidth/2,h=innerHeight/2,nx=(mx-w)/w,ny=(my-h)/h;
