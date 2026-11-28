@@ -69,6 +69,7 @@ VIEWS.schedule=el=>{
  <div class="hrs">${Array.from({length:H1-H0},(_,i)=>`<div>${hm12(pad(H0+i)+':00')}</div>`).join('')}</div>${cols}</div>`;
  $('#ft').onchange=e=>{schF.teacher=e.target.value;rerender()};$('#fr').onchange=e=>{schF.room=e.target.value;rerender()};$('#add').onclick=()=>groupForm();
  $$('.blk').forEach(b=>b.onclick=()=>location.hash='#/groups/'+b.dataset.g);
+ if(innerWidth<=980){const c=$('.col.today'),sc=$('.sch');if(c&&sc){const x=sc.getBoundingClientRect(),y=c.getBoundingClientRect();sc.scrollLeft+=(y.left+y.width/2)-(x.left+x.width/2)}}
 };
 /* ---------- attendance ---------- */
 VIEWS.attendance=(el,arg)=>{

@@ -821,3 +821,15 @@ body:has(.login.zl) .lgbig{white-space:nowrap}body:has(.login.zl) .lb-txt b{font
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 
 body:has(.login) #snd-t{inset-block-start:14px;inset-block-end:auto;inset-inline-end:14px}
+/* phone polish: schedule grid, tab pills, students table */
+.tab.on{color:#fff}[data-skin=zdark] .tab.on,[data-skin=dusk] .tab.on{color:#04141d}[data-skin=zdark] .tab.on i,[data-skin=dusk] .tab.on i{background:rgba(4,20,29,.18);color:#04141d}
+@media(max-width:820px){
+.sch{overflow-x:auto;overflow-y:hidden;grid-template-columns:50px repeat(7,minmax(172px,1fr));-webkit-overflow-scrolling:touch}
+.sch .hrs{position:sticky;inset-inline-start:0;z-index:7;background:var(--card);box-shadow:1px 0 0 var(--line)}
+.sch>.hd:first-child{position:sticky;inset-inline-start:0;z-index:8}
+.sch .hrs div{padding:4px 2px;font-size:10px}
+.blk{font-size:12.5px;padding:6px 8px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;white-space:nowrap}
+.tcard .tbl th:nth-child(1),.tcard .tbl td:nth-child(1),.tcard .tbl th:nth-child(5),.tcard .tbl td:nth-child(5){display:none}
+.card:has(table) .tcard .tbl,.tcard .tbl{min-width:0}
+}
