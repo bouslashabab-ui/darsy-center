@@ -819,12 +819,10 @@ body:has(.login.zl) .lgbig{white-space:nowrap}body:has(.login.zl) .lb-txt b{font
 @media(min-width:821px){#snd-t{inset-block-end:18px}}
 /* travelling light around the login panel */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-.login.zl .zl-card>.led{position:absolute;inset:-11px;pointer-events:none;z-index:5;overflow:visible}
-.led rect{fill:none;stroke-linecap:round}
-.led .ledb{stroke:rgba(150,200,255,.22);stroke-width:4;stroke-dasharray:.01 1}
-.led .ledl{stroke-width:6;stroke-dasharray:.01 2.99;animation:ledon 1.2s linear infinite;filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 11px currentColor)}
-.led .l1{stroke:#22d3ee;color:#22d3ee}.led .l2{stroke:#fff;color:#7dd3fc;animation-delay:-.8s}.led .l3{stroke:#a78bfa;color:#a78bfa;animation-delay:-.4s}
-@keyframes ledon{0%{opacity:0}12%{opacity:1}34%{opacity:1}52%{opacity:.08}100%{opacity:0}}
-.led{animation:ledrun 24s linear infinite}@keyframes ledrun{to{}}
-[data-lite] .led{display:none}
+/* login panel: slow aurora glow + glass shine sweep */
+.login.zl .zl-card::before{content:'';position:absolute;inset:-34px;border-radius:50px;z-index:-1;pointer-events:none;background:conic-gradient(from var(--ang),rgba(34,211,238,.0),rgba(34,211,238,.55),rgba(99,102,241,.0) 40%,rgba(167,139,250,.5) 62%,rgba(34,211,238,.0));filter:blur(34px);opacity:.55;animation:lang 14s linear infinite,lbr 6s ease-in-out infinite alternate}
+@keyframes lang{to{--ang:360deg}}@keyframes lbr{from{opacity:.35}to{opacity:.65}}
+.login.zl .zl-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);background-size:320% 100%;background-position:130% 0;animation:lshine 7s ease-in-out infinite}
+@keyframes lshine{0%,55%{background-position:130% 0}100%{background-position:-30% 0}}
+[data-lite] .login.zl .zl-card::before,[data-lite] .login.zl .zl-card::after{display:none}
 body:has(.login) #snd-t{inset-block-start:14px;inset-block-end:auto;inset-inline-end:14px}
