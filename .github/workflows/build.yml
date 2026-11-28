@@ -20,6 +20,11 @@ jobs:
           for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
             cp icons/$d/ic_launcher.png icons/$d/ic_launcher_round.png icons/$d/ic_launcher_foreground.png $RES/mipmap-$d/
           done
+          find $RES -name 'ic_launcher_foreground.xml' -delete
+          rm -f $RES/drawable/ic_launcher_background.xml
+          for n in ic_launcher ic_launcher_round; do
+            printf '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>\n' > $RES/mipmap-anydpi-v26/$n.xml
+          done
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">#070D1A</color></resources>\n' > $RES/values/ic_launcher_background.xml
           cd android
           chmod +x gradlew
