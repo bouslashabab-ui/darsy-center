@@ -606,3 +606,13 @@ html[data-lite="1"] .hwave .hw{-webkit-text-fill-color:currentColor;background:n
 [data-skin=peach] .ls-art>*{max-width:100%}
 @media(max-width:900px){[data-skin=peach] .ls-art{min-height:600px!important}}
 .login{padding-top:132px!important}@media(max-width:700px){.login{padding-top:100px!important}}
+.login.ls{align-content:stretch!important;align-items:stretch!important;grid-template-rows:1fr}
+.login.ls .ls-card{align-self:stretch;min-height:calc(100vh - 170px);min-height:calc(100dvh - 170px)}
+[data-skin=clay] .ls-card,[data-skin=pearl] .ls-card{align-self:center}
+.login.ls .ls-art{min-height:0!important;height:100%}
+.login.ls .ls-form{align-self:center}
+@media(max-width:700px){.login.ls .ls-card{min-height:calc(100dvh - 110px)}.login.ls{padding-inline:10px}.login.ls .ls-form{padding:14px 10px 24px}}
+[data-skin=peach] .login.ls .inp,[data-skin=peach] .ls-form input{background:#fff!important;border:1.5px solid #f3c9b4!important;box-shadow:none!important}
+@media(max-width:900px){.login.ls .ls-art{height:auto;min-height:300px!important}[data-skin=peach] .ls-art{min-height:420px!important}[data-skin=soft] .ls-art{min-height:380px!important}[data-skin=educare] .ls-art{min-height:460px!important}[data-skin=dusk] .ls-art{min-height:340px!important}}
+.login.ls .ls-form input:not([type=checkbox]){background:#fff!important;border:1.5px solid rgba(120,100,200,.28)!important;border-radius:16px!important;padding:13px 16px!important;box-shadow:0 2px 0 rgba(255,255,255,.8) inset!important}
+[data-skin=dusk] .login.ls .ls-form input:not([type=checkbox]),[data-skin=educare] .login.ls .ls-form input:not([type=checkbox]){background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.18)!important;color:#fff}
