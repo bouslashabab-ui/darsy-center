@@ -147,8 +147,16 @@ function formModal({title,fields,values={},onSave,lg,extra}){
 }
 const confirmDel=(fn)=>{if(confirm(t('confirm_del')))fn()};
 const guard=async fn=>{try{await fn()}catch(e){console.error(e);toast(e.message||t('err'),true)}};
-const empty=(m)=>`<div class="empty">${ic('book')}<div>${m||t('no_data')}</div></div>`;
-const kpi=(tone,icon,v,l,d)=>`<div class="card kpi tone-${tone}"><div class="ico">${ic(icon)}</div><div class="v">${v}</div><div class="l">${l}</div>${d?`<div class="d">${d}</div>`:''}</div>`;
+const ILL=`<svg class="ill" viewBox="0 0 160 120"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs><ellipse cx="80" cy="104" rx="52" ry="7" fill="var(--line)"/><rect x="38" y="34" width="84" height="64" rx="12" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 5"/><rect x="50" y="22" width="60" height="44" rx="9" fill="url(#eg)" opacity=".9"><animate attributeName="y" values="22;16;22" dur="3s" repeatCount="indefinite"/></rect><path d="M64 44h32M64 54h20" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="124" cy="30" r="4" fill="var(--acc2)"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle><circle cx="30" cy="52" r="3" fill="var(--acc)"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></circle></svg>`;
+const empty=(m)=>`<div class="empty">${ILL}<b>${m||t('empty_t')}</b></div>`;
+const cntv=v=>String(v).replace(/\d[\d,]*/,m=>`<span class="cnt" data-n="${m.replace(/,/g,'')}">${m}</span>`);
+const kpi=(tone,icon,v,l,d)=>`<div class="card kpi tone-${tone}"><div class="ico">${ic(icon)}</div><div class="v">${cntv(v)}</div><div class="l">${l}</div>${d?`<div class="d">${d}</div>`:''}</div>`;
 const gchip=g=>`<span class="chip" style="background:${g.color}">${esc(g.name)}</span>`;
 function csv(name,rows){const b=new Blob(['\ufeff'+rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}
 const statusBadge=s=>`<span class="badge ${s==='paid'?'ok':s==='partial'?'warn':'bad'}">${t(s)}</span>`;
+
+function animateCounters(root=document){$$('.cnt',root).forEach(el=>{const n=+el.dataset.n,t0=performance.now(),d=900;if(document.documentElement.dataset.lite){return}const step=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+const SKINS=[['aurora','أورورا','Aurora',['#eef0fb','#6366f1','#fff']],['midnight','منتصف الليل','Midnight',['#070b1a','#7c83ff','#c084fc']],['paper','ورقي','Paper',['#f6f1e7','#b4532a','#2b2118']],['mint','نعناع','Mint',['#e9f7f3','#0d9488','#facc15']],['brutal','جريء','Brutal',['#fff7d6','#ff4d8d','#111']],['sunset','غروب','Sunset',['#fff3ea','#f97316','#ec4899']],['ocean','محيط','Ocean',['#04141d','#22d3ee','#0a2c3c']],['neon','نيون','Neon',['#05050a','#a3e635','#22d3ee']],['royal','ملكي','Royal',['#f4efe2','#b8892b','#0f1f4b']]];
+const DARKSK=['midnight','ocean','neon'];
+function setSkin(s){if(!SKINS.some(x=>x[0]===s))s='aurora';localStorage.setItem('skin',s);const r=document.documentElement;r.dataset.skin=s;r.dataset.theme=DARKSK.includes(s)?'dark':'light';r.style.removeProperty('--acc');r.style.removeProperty('--acc2');r.style.removeProperty('--accsoft')}
+function setLite(on){localStorage.setItem('lite',on?'1':'0');if(on)document.documentElement.dataset.lite='1';else delete document.documentElement.dataset.lite}

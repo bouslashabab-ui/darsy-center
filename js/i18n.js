@@ -1,4 +1,5 @@
 const T={
+skins:['التصميم','Design'],lite:['وضع خفيف (للأجهزة القديمة)','Lite mode (older devices)'],remember:['تذكر هذا الجهاز','Remember this device'],welcome_back:['أهلاً بعودتك','Welcome back'],not_you:['مش أنت؟','Not you?'],tap_pw:['اكتب كلمة المرور للدخول','Enter your password to continue'],empty_t:['لسه مفيش بيانات هنا','Nothing here yet'],
 app:['دارسي','Darsy'],tag:['إدارة السنتر بذكاء','Smart center management'],
 login_t:['أهلاً بعودتك','Welcome back'],login_s:['سجّل دخولك لإدارة السنتر','Sign in to manage your center'],email:['البريد الإلكتروني','Email'],password:['كلمة المرور','Password'],signin:['تسجيل الدخول','Sign in'],signing:['جاري الدخول...','Signing in...'],badlogin:['البريد أو كلمة المرور غير صحيحة','Wrong email or password'],logout:['تسجيل الخروج','Sign out'],
 art_h:['كل سنترك في مكان واحد، بسيط وسريع','Your whole center in one place, fast and simple'],art_s:['طلاب، مجموعات، حضور، مصاريف، امتحانات وتقارير. كله بالعربي والإنجليزي.','Students, groups, attendance, fees, exams and reports. Arabic and English.'],

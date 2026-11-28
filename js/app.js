@@ -1,20 +1,30 @@
 function setAccent(c){localStorage.setItem('acc',c);const r=document.documentElement.style;r.setProperty('--acc',c);r.setProperty('--acc2',`color-mix(in srgb,${c} 70%,#a855f7)`);r.setProperty('--accsoft',`color-mix(in srgb,${c} 12%,var(--card))`)}
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.title=t('app')+' | '+t('tag')}
-document.documentElement.dataset.theme=localStorage.getItem('theme')||'light';
-if(localStorage.getItem('acc'))setAccent(localStorage.getItem('acc'));
+setSkin(localStorage.getItem('skin')||'aurora');
+if(localStorage.getItem('lite')==='1'||(localStorage.getItem('lite')===null&&/Windows NT (5|6\.0|6\.1)/.test(navigator.userAgent)))setLite(true);
 applyLang();
 const root=document.getElementById('root');
 const NAV=[['sec_main'],['dashboard','home'],['sec_acad'],['students','users'],['teachers','teacher'],['groups','layers'],['schedule','cal'],['attendance','checkc'],['exams','star'],['sec_fin'],['fees','wallet'],['expenses','receipt'],['reports','chart'],['sec_sys'],['settings','cog']];
 let user=null;
+const LART=`<div class="art"><div class="blob" style="width:380px;height:380px;background:#22d3ee;opacity:.35;inset-inline-end:-80px;top:-60px"></div><div class="blob" style="width:320px;height:320px;background:#f472b6;opacity:.4;inset-inline-start:-60px;bottom:-60px;animation-delay:-4s"></div>
+<div class="gc glass" style="inset-inline-end:8%;top:16%"><div style="font-size:12px;opacity:.8">${'Revenue'}</div><div style="font-family:Outfit;font-size:26px;font-weight:700">42,850</div><svg width="120" height="34" viewBox="0 0 120 34"><path d="M2 28 22 18 42 22 64 8 86 14 118 3" fill="none" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div class="gc glass mid" style="inset-inline-end:26%;top:48%;animation-delay:-2s"><div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:12px;background:#34d399;display:grid;place-items:center">${ic('checkc')}</span><div><b>86</b><div style="font-size:12px;opacity:.8">Students</div></div></div></div>
+<div class="gc glass" style="inset-inline-start:6%;top:12%;animation-delay:-3s"><div style="display:flex;gap:6px">${['#818cf8','#f472b6','#fbbf24','#34d399'].map(c=>`<i style="width:10px;height:44px;border-radius:5px;background:${c};opacity:.9"></i>`).join('')}</div></div></div>`;
+const LV={midnight:'center',neon:'center',ocean:'center',sunset:'center'};
 function loginView(){
- applyLang();
- root.innerHTML=`<div class="login"><div class="login-art"><div class="brand"><span class="logo">${ic('book')}</span>${t('app')}</div><div><h1>${t('art_h')}</h1><p class="sub">${t('art_s')}</p></div><div class="feat"><div>${ic('checkc')}${t('f1')}</div><div>${ic('wallet')}${t('f2')}</div><div>${ic('cal')}${t('f3')}</div><div>${ic('chart')}${t('f4')}</div></div></div>
- <div class="login-form"><form id="lf"><div class="row sp" style="margin-bottom:24px"><span></span><button type="button" class="btn sm" id="lg">${ic('globe','sm')} ${LANG==='ar'?'English':'العربية'}</button></div><h2>${t('login_t')}</h2><p class="mut">${t('login_s')}</p><div id="le"></div>
- <div class="field"><label>${t('email')}</label><input class="inp" type="email" name="email" required autocomplete="username" dir="ltr"></div><div class="field"><label>${t('password')}</label><input class="inp" type="password" name="pw" required autocomplete="current-password" dir="ltr"></div><button class="btn pri wide" id="lb">${t('signin')}</button></form></div></div>`;
+ applyLang();const last=localStorage.getItem('lastUser');let lu=null;try{lu=JSON.parse(last)}catch(e){}
+ const lv=LV[document.documentElement.dataset.skin]||'split';
+ root.innerHTML=`<div class="login" data-lv="${lv}"><div class="login-art">${LART}<div class="brand"><span class="logo">${ic('book')}</span>${t('app')}</div><div><h1>${t('art_h')}</h1><p class="sub">${t('art_s')}</p></div><div class="feat"><div>${ic('checkc')}${t('f1')}</div><div>${ic('wallet')}${t('f2')}</div><div>${ic('cal')}${t('f3')}</div><div>${ic('chart')}${t('f4')}</div></div></div>
+ <div class="login-form"><form id="lf"><div class="row sp" style="margin-bottom:20px"><span class="brand" style="font-size:20px;gap:10px"><span class="logo" style="width:38px;height:38px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff">${ic('book')}</span>${t('app')}</span><button type="button" class="btn sm" id="lg">${ic('globe','sm')} ${LANG==='ar'?'English':'العربية'}</button></div>
+ ${lu?`<div class="lg-remember" id="rm">${avatar(lu.email)}<div style="flex:1"><b>${t('welcome_back')}</b><small>${esc(lu.email)}</small></div><button type="button" class="btn sm" id="nu">${t('not_you')}</button></div>`:`<h2>${t('login_t')}</h2><p class="mut">${t('login_s')}</p>`}<div id="le"></div>
+ <div class="field" ${lu?'style="display:none"':''}><label>${t('email')}</label><input class="inp" type="email" name="email" required autocomplete="username" dir="ltr" value="${lu?esc(lu.email):''}"></div><div class="field"><label>${t('password')}</label><input class="inp" type="password" name="pw" required autocomplete="current-password" dir="ltr"></div>
+ <label class="chk"><input type="checkbox" name="rem" ${lu||!last?'checked':''}> ${t('remember')}</label><button class="btn pri wide" id="lb">${t('signin')}</button></form></div></div>`;
  $('#lg').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);loginView()};
+ if(lu){$('#nu').onclick=()=>{localStorage.removeItem('lastUser');loginView()};setTimeout(()=>$('input[name=pw]').focus(),100)}
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#lb').disabled=true;$('#lb').textContent=t('signing');
   const{error}=await sb.auth.signInWithPassword({email:f.get('email').trim(),password:f.get('pw')});
   if(error){$('#le').innerHTML=`<div class="err">${t('badlogin')}</div>`;$('#lb').disabled=false;$('#lb').textContent=t('signin');return}
+  if(f.get('rem'))localStorage.setItem('lastUser',JSON.stringify({email:f.get('email').trim()}));else localStorage.removeItem('lastUser');
   boot()};
 }
 function shell(){
@@ -22,11 +32,12 @@ function shell(){
  root.innerHTML=`<div class="app"><aside class="side" id="side"><div class="brand"><span class="logo">${ic('book')}</span><div><span id="bn">${esc(centerName())}</span><small>${t('app')} · ${t('tag')}</small></div></div>
  <nav class="nav">${NAV.map(n=>n[1]?`<a href="#/${n[0]}" data-r="${n[0]}">${ic(n[1])}<span>${t(n[0])}</span></a>`:`<div class="sec">${t(n[0])}</div>`).join('')}</nav>
  <div class="foot"><div class="me">${avatar(user.email)}<div style="flex:1;min-width:0"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block" dir="ltr">${esc(user.email.split('@')[0])}</b><small>Admin</small></div><button class="btn ic" id="lo" title="${t('logout')}">${ic('logout','sm')}</button></div></div></aside>
- <div class="main"><header class="top"><button class="btn ic burger" id="bg">${ic('menu')}</button><h1 id="pt"></h1><div class="search" id="ps">${ic('search','sm')}<span>${t('search_ph')}</span><kbd>Ctrl K</kbd></div><button class="btn ic" id="lgb" title="${t('language')}">${ic('globe')}</button><button class="btn ic" id="thb">${ic(document.documentElement.dataset.theme==='dark'?'sun':'moon')}</button></header><main class="page" id="pg"></main></div></div>`;
+ <div class="main"><header class="top"><button class="btn ic burger" id="bg">${ic('menu')}</button><h1 id="pt"></h1><div class="search" id="ps">${ic('search','sm')}<span>${t('search_ph')}</span><kbd>Ctrl K</kbd></div><div class="clk" id="clk"></div><button class="btn ic" id="lgb" title="${t('language')}">${ic('globe')}</button><button class="btn ic" id="thb" title="${t('skins')}">${ic('star')}</button></header><main class="page" id="pg"></main></div></div>`;
  $('#lo').onclick=async()=>{await sb.auth.signOut();location.hash='';loginView()};
  $('#bg').onclick=()=>$('#side').classList.toggle('open');
  $('#lgb').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);shell()};
- $('#thb').onclick=()=>{const d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;localStorage.setItem('theme',d);$('#thb').innerHTML=ic(d==='dark'?'sun':'moon')};
+ $('#thb').onclick=()=>{const k=SKINS.findIndex(x=>x[0]===document.documentElement.dataset.skin);setSkin(SKINS[(k+1)%SKINS.length][0]);rerender()};
+ clock();
  $('#ps').onclick=palette;
  rerender();
 }
@@ -36,6 +47,7 @@ function rerender(){
  $('#pt').textContent=t(v);$('#side')?.classList.remove('open');
  const pg=$('#pg');const sy=window.scrollY;
  try{VIEWS[v](pg,rest.join('/'))}catch(e){console.error(e);pg.innerHTML=`<div class="err">${esc(e.message)}</div>`}
+ animateCounters(pg);
 }
 window.addEventListener('hashchange',()=>{if(user&&$('#pg')){rerender();window.scrollTo(0,0)}});
 function palette(){
@@ -55,3 +67,14 @@ async function boot(){
  shell();
 }
 boot();
+
+function clock(){
+ const el=$('#clk');if(!el)return;
+ const tick=()=>{const e=$('#clk');if(!e){clearInterval(iv);return}const d=new Date(),s=d.getSeconds(),m=d.getMinutes(),h=d.getHours()%12;
+  if(!e.dataset.b){e.dataset.b=1;e.innerHTML=`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2"/>${[0,3,6,9].map(i=>`<line x1="20" y1="4.5" x2="20" y2="7" stroke="var(--acc)" stroke-width="2" transform="rotate(${i*30} 20 20)"/>`).join('')}<line class="hh" x1="20" y1="20" x2="20" y2="11" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><line class="mm" x1="20" y1="20" x2="20" y2="7.5" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><line class="ss" x1="20" y1="23" x2="20" y2="6.5" stroke="var(--acc2)" stroke-width="1.2" stroke-linecap="round"/><circle cx="20" cy="20" r="2" fill="var(--acc)"/></svg><div><div class="tm"></div><small></small></div>`}
+  $('.hh',e).style.transform=`rotate(${h*30+m/2}deg)`;$('.mm',e).style.transform=`rotate(${m*6+s/10}deg)`;$('.ss',e).style.transform=`rotate(${s*6}deg)`;
+  $('.tm',e).textContent=d.toLocaleTimeString(LANG==='ar'?'ar-EG-u-nu-latn':'en-GB',{hour:'2-digit',minute:'2-digit',hour12:true});
+  $('small',e).textContent=d.toLocaleDateString(LANG==='ar'?'ar-EG-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'short'})};
+ tick();var iv=setInterval(tick,1000);
+}
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}});
