@@ -19,3 +19,18 @@
  }
  new MutationObserver(()=>{clearTimeout(pillify.t);pillify.t=setTimeout(pillify,30)}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* LED strip frame around the login panel: bulbs chase along the border */
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ function build(card){
+  if(!window.CFG||!CFG.ledFrame||card.querySelector(':scope>.led'))return;
+  const s=document.createElementNS(NS,'svg');s.setAttribute('class','led');
+  const mk=(cls,off)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('class',cls);r.setAttribute('pathLength','102');r.style.strokeDashoffset=off;s.appendChild(r);return r};
+  mk('ledb',0);mk('ledl l1',0);mk('ledl l2',-1);mk('ledl l3',-2);
+  card.appendChild(s);
+  const fit=()=>{const w=card.offsetWidth+22,h=card.offsetHeight+22;s.setAttribute('width',w);s.setAttribute('height',h);s.querySelectorAll('rect').forEach(r=>{r.setAttribute('x',3);r.setAttribute('y',3);r.setAttribute('width',w-6);r.setAttribute('height',h-6);r.setAttribute('rx',32)})};
+  fit();new ResizeObserver(fit).observe(card);
+ }
+ new MutationObserver(()=>{const c=document.querySelector('.login.zl .zl-card');if(c)build(c)}).observe(document.body,{childList:true,subtree:true});
+})();
