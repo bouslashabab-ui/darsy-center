@@ -49,6 +49,7 @@ VIEWS.dashboard=el=>{
   <div class="card"><h3>${ic('receipt')} ${t('last_pay')}</h3><div class="list">${lastP.map(p=>`<div class="row sp"><div class="who">${avatar(IX.student[p.student_id]?.name||'?')}<div><b>${esc(IX.student[p.student_id]?.name||'')}</b><small>${fdate(p.paid_at)} · ${t(p.method)}</small></div></div><span class="badge ok">${money(p.amount)}</span></div>`).join('')}</div></div>
   <div class="card"><h3>${ic('trend')} ${t('att_by_group')}</h3><div class="list">${gAtt.map(x=>`<div><div class="row sp" style="margin-bottom:6px"><b style="font-size:14px">${esc(x.g.name)}</b><span class="badge ${x.r>.85?'ok':x.r>.7?'warn':'bad'}">${pct(x.r)}</span></div><div class="prog"><i style="width:${x.r*100}%;background:${x.g.color}"></i></div></div>`).join('')}</div></div>
  </div>`;
+if(SOFTSK.includes(document.documentElement.dataset.skin))SOFTX(el,{months,gAtt});
 };
 /* ---------- students ---------- */
 let stuQ={q:'',grade:'',status:'active',group:''};
@@ -120,4 +121,42 @@ function enrollForm(sid){
  if(!opts.length){toast(t('no_data'),true);return}
  formModal({title:t('enroll'),fields:[{k:'group_id',l:t('groups'),type:'select',opts:opts.map(g=>[g.id,`${g.name} - ${money(g.fee)}`]),req:1,full:1},{k:'fee_override',l:t('fee')+' ('+t('edit')+')',type:'number',min:0,full:1},{k:'started_on',l:t('date'),type:'date',def:today(),full:1}],
  onSave:async o=>{await dbSave('enrollments',{student_id:sid,group_id:+o.group_id,fee_override:o.fee_override,started_on:o.started_on||today()});rerender()}});
+}
+
+function smooth(p){let d=`M${p[0][0]},${p[0][1]}`;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],mx=(a[0]+b[0])/2;d+=` C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}`}return d}
+function areaChart(months){
+ const W=640,H=230,pl=10,pb=30,pt=18,n=months.length,max=Math.max(1,...months.flatMap(m=>[m.a,m.b]))*1.15,dx=(W-pl*2)/(n-1);
+ const y=v=>pt+(H-pt-pb)*(1-v/max),pa=months.map((m,i)=>[pl+dx*i,y(m.a)]),pb2=months.map((m,i)=>[pl+dx*i,y(m.b)]);
+ const A=smooth(pa),B=smooth(pb2),last=pa[n-1];
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" class="area"><defs><linearGradient id="ar1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c6bf0" stop-opacity=".45"/><stop offset="1" stop-color="#7c6bf0" stop-opacity="0"/></linearGradient><linearGradient id="ar2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b50a" stop-opacity=".35"/><stop offset="1" stop-color="#f5b50a" stop-opacity="0"/></linearGradient></defs>
+ ${[0,1,2,3].map(i=>`<line x1="0" x2="${W}" y1="${pt+(H-pt-pb)*i/3}" y2="${pt+(H-pt-pb)*i/3}" stroke="var(--line)" stroke-dasharray="4 6"/>`).join('')}
+ <g class="area-g"><path d="${B} L${pb2[n-1][0]},${H-pb} L${pb2[0][0]},${H-pb}Z" fill="url(#ar2)"/><path d="${A} L${pa[n-1][0]},${H-pb} L${pa[0][0]},${H-pb}Z" fill="url(#ar1)"/><path d="${B}" fill="none" stroke="#f5b50a" stroke-width="3" stroke-linecap="round"/><path d="${A}" fill="none" stroke="#7c6bf0" stroke-width="3.5" stroke-linecap="round"/></g>
+ ${pa.map((p,i)=>`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--solid)" stroke="#7c6bf0" stroke-width="3" style="animation-delay:${.9+i*.1}s"><title>${months[i].l}: ${money(months[i].a)}</title></circle>`).join('')}
+ <g class="tip" transform="translate(${last[0]-8},${last[1]-34})"><rect x="-44" y="-18" rx="12" width="88" height="30" fill="#14162a"/><text x="0" y="3" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:800">${money(months[n-1].a)}</text></g>
+ ${months.map((m,i)=>`<text x="${pl+dx*i}" y="${H-8}" text-anchor="middle">${m.l}</text>`).join('')}</svg>`;
+}
+function radar(items){
+ const n=items.length,cx=150,cy=125,R=88,pt=(i,r)=>{const a=-Math.PI/2+2*Math.PI*i/n;return[cx+Math.cos(a)*R*r,cy+Math.sin(a)*R*r]};
+ const poly=k=>items.map((x,i)=>pt(i,k??x.r).join(',')).join(' ');
+ return `<svg viewBox="0 0 300 250" width="100%" class="radar"><defs><radialGradient id="rg" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#38bdf8"/><stop offset=".6" stop-color="#6366f1" stop-opacity=".75"/><stop offset="1" stop-color="#6366f1" stop-opacity=".25"/></radialGradient><filter id="rglow"><feGaussianBlur stdDeviation="6"/></filter></defs>
+ ${[.33,.66,1].map(k=>`<polygon points="${poly(k)}" fill="none" stroke="var(--line)"/>`).join('')}${items.map((x,i)=>`<line x1="${cx}" y1="${cy}" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" stroke="var(--line)"/>`).join('')}
+ <polygon class="rpoly" points="${poly()}" fill="#6366f1" opacity=".55" filter="url(#rglow)"/><polygon class="rpoly" points="${poly()}" fill="url(#rg)" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round"/>
+ ${items.map((x,i)=>{const p=pt(i,x.r),l=pt(i,1.2);return `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/><text x="${l[0]}" y="${l[1]+4}" text-anchor="middle">${esc(x.n)}</text>`}).join('')}</svg>`;
+}
+function SOFTX(el,d){
+ const gA=d.gAtt.slice(0,6).map(x=>({n:x.g.name.length>11?x.g.name.slice(0,10)+'…':x.g.name,r:Math.max(.15,x.r)}));
+ const ar=LANG==='ar',d30=ymd(new Date(Date.now()-30*864e5));
+ const by={};S.attendance.forEach(a=>{if(a.date>=d30){const q=by[a.student_id]??={n:0,ok:0,s:IX.student[a.student_id]};q.n++;if(a.status==='present'||a.status==='late')q.ok++}});
+ const top=Object.values(by).filter(q=>q.s&&q.n>=3).map(q=>({s:q.s,r:q.ok/q.n,n:q.n})).sort((a,b)=>b.r-a.r||b.n-a.n).slice(0,7);
+ const pod=[top[1],top[0],top[2]].filter(Boolean),hs=[110,150,84],cs=['#7dd3fc','#f5b50a','#fda4af'];
+ const exs=[...S.exams].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+ const sc=id=>{const r=S.exam_scores.filter(x=>x.exam_id===id&&x.score!=null);return r.length?r.reduce((a,x)=>a+Number(x.score),0)/r.length:null};
+ el.insertAdjacentHTML('beforeend',`<div class="bento">
+ <div class="card b7"><h3><span class="grow">${ar?'الأداء المالي':'Financial performance'}</span><span class="legend"><span><i style="background:#7c6bf0"></i>${t('revenue')}</span><span><i style="background:#f5b50a"></i>${t('expense')}</span></span></h3>${areaChart(d.months)}</div>
+ <div class="card b5"><h3>${ic('trend')} <span class="grow">${ar?'مستوى الحضور بالمجموعات':'Attendance by group'}</span></h3>${gA.length>=3?radar(gA):''}</div>
+ <div class="card b5"><h3>${ic('star')} <span class="grow">${ar?'لوحة الشرف (الحضور آخر 30 يوم)':'Honor board (30-day attendance)'}</span></h3>
+  <div class="podium">${pod.map((q,i)=>`<div class="pd" style="--h:${hs[i]}px;--c:${cs[i]};--i:${i}">${avatar(q.s.name)}<small>${esc(q.s.name.split(' ').slice(0,2).join(' '))}</small><div class="bar"><b>${pct(q.r)}</b></div></div>`).join('')}</div>
+  <div class="list">${top.slice(3).map((q,i)=>`<a class="row sp" href="#/students/${q.s.id}"><div class="who"><span class="rk">${i+4}</span>${avatar(q.s.name)}<b>${esc(q.s.name)}</b></div><span class="badge ok">${pct(q.r)}</span></a>`).join('')}</div></div>
+ <div class="card b7"><h3>${ic('receipt')} <span class="grow">${ar?'آخر الامتحانات':'Recent exams'}</span><a class="btn sm" href="#/exams">${ar?'عرض الكل':'See all'}</a></h3>
+  <table class="tbl"><thead><tr><th>${ar?'الامتحان':'Exam'}</th><th>${t('groups')}</th><th>${ar?'المتوسط':'Average'}</th><th>${ar?'الحالة':'Status'}</th></tr></thead><tbody>${exs.map(e=>{const a=sc(e.id),mx=Number(e.max_score||100),p=a==null?null:a/mx;return `<tr><td><b>${esc(e.title)}</b><div class="mut" style="font-size:12px">${fdate(e.date)}</div></td><td>${esc(IX.group[e.group_id]?.name||'')}</td><td>${a==null?'—':`<div class="mbar"><i style="width:${Math.round(p*100)}%"></i></div>${Math.round(a)}/${mx}`}</td><td><span class="badge ${p==null?'':p>=.75?'ok':p>=.5?'warn':'bad'}">${p==null?(ar?'قادم':'Upcoming'):p>=.75?(ar?'ممتاز':'Great'):p>=.5?(ar?'جيد':'Fair'):(ar?'يحتاج متابعة':'Needs help')}</span></td></tr>`}).join('')}</tbody></table></div></div>`);
 }

@@ -46,13 +46,22 @@ function loginNew(lu,last){
   boot()};
 }
 
+function lsArt(ar){
+ const sk=document.documentElement.dataset.skin;
+ const f=[['checkc',ar?'تسجيل الحضور بضغطة':'One-tap attendance',ar?'من الموبايل أو اللابتوب':'Phone or laptop'],['wallet',ar?'متابعة المصاريف والمتأخرات':'Fees and overdue tracking',ar?'تذكير بالمستحقات':'Dues at a glance'],['cal',ar?'جدول أسبوعي ذكي':'Smart weekly timetable',ar?'بدون تعارض':'No clashes']];
+ if(sk==='dusk')return `<div class="flute"><div class="fl-glow"></div>${ART3}<div class="fl-rib"></div><div class="fl-txt"><span class="ln-pill2">${ar?'سنتر ذكي':'Smart center'}</span><h3>${ar?'كل سنترك<br>تحت السيطرة':'Your center,<br>fully in control'}</h3></div></div>`;
+ if(sk==='peach')return `<div class="pph">${ART3}<div class="pp-txt"><span class="ln-pill2">${ar?'موثوق من مدرسين كتير':'Made for tutors'}</span><h3>${ar?'الطريقة الحديثة لإدارة سنترك':'The modern way to run your center'}</h3><div class="pp-f">${f.map(x=>`<div><i>${ic(x[0],'sm')}</i><span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div></div></div>`;
+ return `<div class="ind"><div class="ind-art">${ART3}</div><div class="ind-txt"><h3>${ar?'إدارة سنتر أسهل وقرارات أذكى':'Effortless center management'}</h3><p>${ar?'حضور، مصاريف وتقارير في لوحة واحدة قوية.':'Attendance, fees and reports in one powerful dashboard.'}</p></div>
+ <div class="ind-prev"><div class="ip-top"><b>${ar?'نظرة عامة':'Overview'}</b><i></i><i></i><i></i></div><div class="ip-k"><div class="dk"><small>${ar?'الطلاب':'Students'}</small><b>•••</b></div><div><small>${ar?'التحصيل':'Collected'}</small><b>•••</b></div><div><small>${ar?'الحضور':'Attendance'}</small><b>•••</b></div></div>
+ <svg viewBox="0 0 300 90" class="ip-c">${[30,48,40,62,52,74,60,80,66,70].map((h,i)=>`<rect x="${8+i*29}" y="${88-h}" width="16" height="${h}" rx="5" style="animation-delay:${i*80}ms"/>`).join('')}</svg></div></div>`;
+}
 function loginSoft(lu,last){
  const ar=LANG==='ar';
  root.innerHTML=`<div class="login ls"><div class="ls-bg"></div><div class="ls-card"><div class="ls-form"><form id="lf"><div class="row sp" style="margin-bottom:26px"><span class="brand"><span class="logo">${ic('book')}</span>${t('app')}</span><button type="button" class="btn sm" id="lg">${ic('globe','sm')} ${ar?'English':'العربية'}</button></div>
  ${lu?`<div class="lg-remember" id="rm">${avatar(lu.email)}<div style="flex:1"><b>${t('welcome_back')}</b><small>${esc(lu.email)}</small></div><button type="button" class="btn sm" id="nu">${t('not_you')}</button></div>`:`<h2>${t('login_t')}</h2><p class="mut">${t('login_s')}</p>`}<div id="le"></div>
  <div class="field" ${lu?'style="display:none"':''}><label>${t('email')}</label><input class="inp" type="email" name="email" required autocomplete="username" dir="ltr" value="${lu?esc(lu.email):''}"></div><div class="field"><label>${t('password')}</label><input class="inp" type="password" name="pw" required autocomplete="current-password" dir="ltr"></div>
  <label class="chk"><input type="checkbox" name="rem" ${lu||!last?'checked':''}> ${t('remember')}</label><button class="btn pri wide" id="lb">${t('signin')}</button><div class="ls-foot">${t('tag')}</div></form></div>
- <div class="ls-art">${ART3}<div class="ls-chip glass"><b>86</b><small>${ar?'طالب نشط':'active students'}</small></div></div></div></div>`;
+ <div class="ls-art">${lsArt(ar)}</div></div></div>`;
  $('#lg').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);loginView()};
  if(lu){$('#nu').onclick=()=>{localStorage.removeItem('lastUser');loginView()};setTimeout(()=>$('input[name=pw]').focus(),100)}
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$('#lb').disabled=true;$('#lb').textContent=t('signing');
