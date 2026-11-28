@@ -4,7 +4,7 @@ setSkin(localStorage.getItem('skin')||'soft');
 if(localStorage.getItem('lite')==='1'||(localStorage.getItem('lite')===null&&/Windows NT (5|6\.0|6\.1)/.test(navigator.userAgent)))setLite(true);
 applyLang();
 const root=document.getElementById('root');
-const NAV=[['sec_main'],['dashboard','home'],['sec_acad'],['students','users'],['teachers','teacher'],['groups','layers'],['schedule','cal'],['attendance','checkc'],['exams','star'],['sec_fin'],['fees','wallet'],['expenses','receipt'],['reports','chart'],['sec_sys'],['settings','cog']];
+const PRIM=['dashboard','students','groups','schedule','attendance','fees'];const NAV=[['sec_main'],['dashboard','home'],['sec_acad'],['students','users'],['teachers','teacher'],['groups','layers'],['schedule','cal'],['attendance','checkc'],['exams','star'],['sec_fin'],['fees','wallet'],['expenses','receipt'],['reports','chart'],['sec_sys'],['settings','cog']];
 let user=null;
 const LART=`<div class="art"><div class="blob" style="width:380px;height:380px;background:#22d3ee;opacity:.35;inset-inline-end:-80px;top:-60px"></div><div class="blob" style="width:320px;height:320px;background:#f472b6;opacity:.4;inset-inline-start:-60px;bottom:-60px;animation-delay:-4s"></div>
 <div class="gc glass" style="inset-inline-end:8%;top:16%"><div style="font-size:12px;opacity:.8">${'Revenue'}</div><div style="font-family:Outfit;font-size:26px;font-weight:700">42,850</div><svg width="120" height="34" viewBox="0 0 120 34"><path d="M2 28 22 18 42 22 64 8 86 14 118 3" fill="none" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round"/></svg></div>
@@ -64,10 +64,11 @@ function loginSoft(lu,last){
 function shell(){
  applyLang();
  root.innerHTML=`<div class="app"><aside class="side" id="side"><div class="brand"><span class="logo">${ic('book')}</span><div><span id="bn">${esc(centerName())}</span><small>${t('app')} · ${t('tag')}</small></div></div>
- <nav class="nav">${NAV.map(n=>n[1]?`<a href="#/${n[0]}" data-r="${n[0]}">${ic(n[1])}<span>${t(n[0])}</span></a>`:`<div class="sec">${t(n[0])}</div>`).join('')}</nav>
+ <nav class="nav">${NAV.filter(n=>n[1]&&PRIM.includes(n[0])).map(n=>`<a href="#/${n[0]}" data-r="${n[0]}">${ic(n[1])}<span>${t(n[0])}</span></a>`).join('')}<div class="mnu" id="mnu"><button type="button" class="mbtn" id="mbtn">${ic('menu','sm')}<span>${LANG==='ar'?'المزيد':'More'}</span></button><div class="pop">${NAV.filter(n=>n[1]&&!PRIM.includes(n[0])).map(n=>`<a href="#/${n[0]}" data-r="${n[0]}">${ic(n[1])}<span>${t(n[0])}</span></a>`).join('')}<a href="javascript:void 0" id="lo2">${ic('logout')||''}<span>${t('logout')}</span></a></div></div></nav>
  <div class="foot"><div class="me">${avatar(user.email)}<div style="flex:1;min-width:0"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block" dir="ltr">${esc(user.email.split('@')[0])}</b><small>Admin</small></div><button class="btn ic" id="lo" title="${t('logout')}">${ic('logout','sm')}</button></div></div></aside>
  <div class="main"><header class="top"><button class="btn ic burger" id="bg">${ic('menu')}</button><h1 id="pt"></h1><div class="search" id="ps">${ic('search','sm')}<span>${t('search_ph')}</span><kbd>Ctrl K</kbd></div><div class="clk" id="clk"></div><button class="btn ic" id="lgb" title="${t('language')}">${ic('globe')}</button><button class="btn ic" id="thb" title="${t('skins')}">${ic('star')}</button></header><main class="page" id="pg"></main></div></div>`;
- $('#lo').onclick=async()=>{await sb.auth.signOut();location.hash='';loginView()};
+ $('#lo').onclick=$('#lo2').onclick=async()=>{await sb.auth.signOut();location.hash='';loginView()};
+ $('#mbtn').onclick=e=>{e.stopPropagation();$('#mnu').classList.toggle('open')};document.addEventListener('click',e=>{const m=$('#mnu');if(m&&!m.contains(e.target))m.classList.remove('open')});
  $('#bg').onclick=()=>$('#side').classList.toggle('open');
  $('#lgb').onclick=()=>{LANG=LANG==='ar'?'en':'ar';localStorage.setItem('lang',LANG);shell()};
  $('#thb').onclick=()=>{const k=SKINS.findIndex(x=>x[0]===document.documentElement.dataset.skin);setSkin(SKINS[(k+1)%SKINS.length][0]);rerender()};
@@ -77,7 +78,7 @@ function shell(){
 }
 function rerender(){
  const[r,...rest]=(location.hash.replace(/^#\//,'')||'dashboard').split('/');const v=VIEWS[r]?r:'dashboard';
- $$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===v));
+ $$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===v));{const m=$('#mnu');if(m){m.classList.remove('open');m.classList.toggle('has',!!m.querySelector('a.on'))}}
  $('#pt').textContent=t(v);$('#side')?.classList.remove('open');
  const pg=$('#pg');const sy=window.scrollY;
  try{VIEWS[v](pg,rest.join('/'))}catch(e){console.error(e);pg.innerHTML=`<div class="err">${esc(e.message)}</div>`}
